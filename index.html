@@ -147,6 +147,18 @@
       td.link a:hover { text-decoration: underline; }
       td.link svg { flex: none; }
 
+      /* ---------- Tweet media（⭐⭐⭐ 必读条目配图） ---------- */
+      table.picks tr:has(+ tr.media-row) > td { border-bottom: none; }
+      tr.media-row td { padding: 0 12px 16px; }
+      .tweet-media { display: grid; gap: 10px; }
+      .tweet-media.n2 { grid-template-columns: repeat(2, 1fr); }
+      .tweet-media.n3 { grid-template-columns: repeat(3, 1fr); }
+      .tweet-media a {
+        display: block; border: 1px solid var(--line); border-radius: 10px;
+        overflow: hidden; background: var(--surface-2);
+      }
+      .tweet-media img { display: block; width: 100%; height: auto; }
+
       .tally {
         margin-top: 22px; font-size: 15px; color: var(--ink);
         background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
@@ -210,6 +222,10 @@
         }
         table.picks td.stars { font-size: 15px; }
         td.quote { font-size: 13px; }
+        table.picks tr.media-row { margin-top: -8px; padding-top: 6px; }
+        table.picks td.media-cell { padding: 0; }
+        table.picks td.media-cell::before { content: none; }
+        .tweet-media.n2, .tweet-media.n3 { grid-template-columns: 1fr; }
         .choice { grid-template-columns: 1fr; gap: 2px; }
         .choice .src { grid-column: 1; }
       }
@@ -317,6 +333,15 @@
                 <td class="reason" data-label="推荐理由">官方一手数据，终结了&quot;AI 查询烧电&quot;的笼统争论，给出了可引用的基准数。</td>
                 <td class="link"><a href="https://x.com/emollick/status/2130775776727335120" target="_blank" rel="noopener">原文 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></td>
               </tr>
+              <tr class="media-row">
+                <td class="media-cell" colspan="6">
+                  <div class="tweet-media n3">
+                    <a href="https://pbs.twimg.com/media/HZIImNKXIAAMsk0?format=jpg&amp;name=large" target="_blank" rel="noopener"><img src="https://pbs.twimg.com/media/HZIImNKXIAAMsk0?format=jpg&amp;name=large" alt="OpenAI 查询能耗数据推文配图（1/3）" loading="lazy" /></a>
+                    <a href="https://pbs.twimg.com/media/HZIIoqnXYAAO7Mo?format=jpg&amp;name=large" target="_blank" rel="noopener"><img src="https://pbs.twimg.com/media/HZIIoqnXYAAO7Mo?format=jpg&amp;name=large" alt="OpenAI 查询能耗数据推文配图（2/3）" loading="lazy" /></a>
+                    <a href="https://pbs.twimg.com/media/HZII0a6XAAAF6m5?format=jpg&amp;name=large" target="_blank" rel="noopener"><img src="https://pbs.twimg.com/media/HZII0a6XAAAF6m5?format=jpg&amp;name=large" alt="OpenAI 查询能耗数据推文配图（3/3）" loading="lazy" /></a>
+                  </div>
+                </td>
+              </tr>
               <tr>
                 <td class="stars" data-label="推荐指数">⭐⭐⭐</td>
                 <td data-label="类别"><span class="cat-tag">深度洞察</span></td>
@@ -324,6 +349,14 @@
                 <td class="quote" data-label="关键原文片段">&quot;search smuggling where the AI includes its beliefs about its answer in the search it is conducting, returning biased answers that support its point&quot;</td>
                 <td class="reason" data-label="推荐理由">揭示了研究型 Agent 一个隐蔽又致命的失效模式，附 Dan Shapiro 的完整分析文章。</td>
                 <td class="link"><a href="https://x.com/emollick/status/2130764603239870561" target="_blank" rel="noopener">原文 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></td>
+              </tr>
+              <tr class="media-row">
+                <td class="media-cell" colspan="6">
+                  <div class="tweet-media n2">
+                    <a href="https://pbs.twimg.com/media/HZH-w6jWUAA21sl?format=jpg&amp;name=large" target="_blank" rel="noopener"><img src="https://pbs.twimg.com/media/HZH-w6jWUAA21sl?format=jpg&amp;name=large" alt="Search smuggling 推文配图（1/2）" loading="lazy" /></a>
+                    <a href="https://pbs.twimg.com/media/HZH-_ZoXQAElVXP?format=jpg&amp;name=large" target="_blank" rel="noopener"><img src="https://pbs.twimg.com/media/HZH-_ZoXQAElVXP?format=jpg&amp;name=large" alt="Search smuggling 推文配图（2/2）" loading="lazy" /></a>
+                  </div>
+                </td>
               </tr>
               <tr>
                 <td class="stars" data-label="推荐指数">⭐⭐⭐</td>
@@ -340,6 +373,13 @@
                 <td class="quote" data-label="关键原文片段">&quot;以前做一张能动的 Live2D 立绘，光画师分层拆件 + 补遮挡就得折腾好几天。现在只要上传一张平面插画（或输入一句话生成），就能直接变成可交互的 2D 虚拟形象。&quot;</td>
                 <td class="reason" data-label="推荐理由">开源工具 + 在线体验，把一个多日的专业流程压缩成一次上传。</td>
                 <td class="link"><a href="https://x.com/iamai_omni/status/2130515288827592842" target="_blank" rel="noopener">原文 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></td>
+              </tr>
+              <tr class="media-row">
+                <td class="media-cell" colspan="6">
+                  <div class="tweet-media n1">
+                    <a href="https://pbs.twimg.com/media/HZEcVrCakAAROjQ?format=jpg&amp;name=large" target="_blank" rel="noopener"><img src="https://pbs.twimg.com/media/HZEcVrCakAAROjQ?format=jpg&amp;name=large" alt="KomaRig 把平面插画一键转成 Live2D 虚拟形象的推文配图" loading="lazy" /></a>
+                  </div>
+                </td>
               </tr>
               <tr>
                 <td class="stars" data-label="推荐指数">⭐⭐</td>
