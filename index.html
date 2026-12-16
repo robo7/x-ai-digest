@@ -1548,6 +1548,1001 @@
 
     <!-- Structured digest payload (supports future external lazy-loading via issue.archiveUrl) -->
     <script id="digest-data" type="application/json">{"meta":{"title":"X AI 每日精选","sources":"X 分组「AI大佬圈」（@shipsoon）与「AI」（@aegontara）近 24 小时推文","schedule":"每日 05:00 CST 更新"},"issues":[{
+ "date": "2026-12-17",
+ "dateLabel": "2026 年 12 月 17 日",
+ "weekday": "星期四",
+ "updatedAt": "2026-12-17 05:10 CST",
+ "headline": "Google 全双工语音与零日猎手 · raven-1 评估成本降 450 倍 · π₁ 任务时域十倍跃升",
+ "stats": {
+  "processed": 475,
+  "selected": 87,
+  "mustRead": 9
+ },
+ "brief": "今天四件事。一是 Google 连发：全双工语音定型语音 Agent，新 AI 48 小时挖出 100 多个零日。二是 raven-1 以约 450 倍低成本评估 5M token 的 Agent 轨迹。三是后训练显威：π₁ 任务时域从 39 秒到 6 分 53 秒，341M 小模型 RL 后 SWE-bench 升到 46%。四是 Astra 登顶 Arena，开源落后闭源 106 天。",
+ "choices": [
+  {
+   "cat": "重大动态",
+   "title": "重大动态：Google 两款实时语音模型，Duplex 1 能边听边说边看",
+   "body": "Gemini Live 1 面向客服、电话助理等语音 Agent，支持 70 多种语言，已换进 Gemini App 手机版免费使用；Gemini Live Duplex 1 只在 AI Studio 和 API 给开发者、针对英语优化，能边听边说边看。语音 Agent 从轮流说话走向全双工，接口形态正在定型。",
+   "url": "https://x.com/dotey/status/2133304653571924140",
+   "author": "dotey"
+  },
+  {
+   "cat": "硬核工具",
+   "title": "硬核工具：LangChain raven-1，5M token 轨迹评估成本低约 450 倍",
+   "body": "Agent 轨迹已跑到数百万 token、超过多数上下文窗口而难以评估。LangChain 的 raven-1 支持最高 5M 输入 token，达到约 Opus 5.5 的 90% 准确率而成本低约 450 倍，便宜到可评估每一次运行并指向具体消息与工具调用。",
+   "url": "https://x.com/LangChain/status/2133283321430122945",
+   "author": "LangChain"
+  },
+  {
+   "cat": "重大动态",
+   "title": "重大动态：Google 新 AI 48 小时挖出 100 多个零日漏洞",
+   "body": "Google 把新 AI 交给 5 名安全研究员 48 小时，挖出关键互联网系统 100 多个零日漏洞；Wiz 将其接入 AI 攻击工具后，在其他 Agent 已投入大量时间的目标上继续突破。攻防两端同时被 AI 加速，补丁速度成了瓶颈。",
+   "url": "https://x.com/alex_prompter/status/2133234632992711063",
+   "author": "alex_prompter"
+  },
+  {
+   "cat": "数据分析",
+   "title": "数据分析：π₁ 物理任务时域从 39 秒跃升到 6 分 53 秒",
+   "body": "300 个提示的时域评测显示，8 个月前的最佳模型只能解决 39 秒的物理任务，π₁ 达到 6 分 53 秒，约十倍跃升。加上 341M 的 nano agent 经 124 步 RL 后 SWE-bench pass@1 从 29.5% 升到 46.0%，小模型与具身模型的进步都来自后训练而非堆参数。",
+   "url": "https://x.com/wenhaocha1/status/2133229781030486521",
+   "author": "wenhaocha1"
+  },
+  {
+   "cat": "数据分析",
+   "title": "数据分析：Astra (Max) 以 1549 分登顶 Text Arena，开源仍落后 106 天",
+   "body": "GPT-6.3 Astra (Max) 以 1549 分成为 Text Arena 新第一，领先 Gemini 4 Carbon (High) 21 分、Gemini 4 Argon (High) 26 分。另一组独立数据称 Kimi 仍是开源权重之王、DeepSeek V4.1 效率领先，但最佳开源模型仍落后闭源前沿 106 天。",
+   "url": "https://x.com/arena/status/2132948985224794121",
+   "author": "arena"
+  }
+ ],
+ "items": [
+  {
+   "stars": 3,
+   "cat": "重大动态",
+   "summary": "Google 发布两款实时语音模型：Gemini Live 1 面向客服等语音 Agent、支持 70 多种语言并已进入 Gemini App 免费使用；Gemini Live Duplex 1 仅在 AI Studio 和 API 提供、针对英语优化且能边听边说边看。",
+   "quote": "“Gemini Live Duplex 1 只在 AI Studio 和 API 里给开发者用”",
+   "reason": "实时语音 Agent 的重要产品更新，含可用渠道与语言支持细节。",
+   "url": "https://x.com/dotey/status/2133304653571924140",
+   "author": "dotey",
+   "images": [
+    {
+     "src": "https://pbs.twimg.com/profile_images/1943787288955084800/QOl7OJMc_normal.jpg",
+     "thumb": "https://pbs.twimg.com/profile_images/1943787288955084800/QOl7OJMc_normal.jpg",
+     "alt": "dotey 推文配图（1/2）"
+    },
+    {
+     "src": "https://pbs.twimg.com/amplify_video_thumb/2133286611920314368/img/sCrOEQ-QAuiqfRBb?format=jpg&name=240x240",
+     "thumb": "https://pbs.twimg.com/amplify_video_thumb/2133286611920314368/img/sCrOEQ-QAuiqfRBb?format=jpg&name=240x240",
+     "alt": "dotey 推文配图（2/2）"
+    }
+   ]
+  },
+  {
+   "stars": 3,
+   "cat": "硬核工具",
+   "summary": "LangChain 发布 raven-1 轨迹评估模型，支持最高 5M 输入 token，达到约 Opus 5.5 的 90% 准确率而成本低约 450 倍，专为评估长达数百万 token 的 Agent 轨迹而建。",
+   "quote": "“supports up to 5M input tokens, ~90% of Opus 5.5's accuracy at ~450x lower cost”",
+   "reason": "让每条 Agent 轨迹都能低成本评估，是 Agent 工程化的关键工具。",
+   "url": "https://x.com/LangChain/status/2133283321430122945",
+   "author": "LangChain",
+   "images": [
+    {
+     "src": "https://pbs.twimg.com/amplify_video_thumb/2133251353568768000/img/5xtZVaQHFi5rmx4M.jpg",
+     "thumb": "https://pbs.twimg.com/amplify_video_thumb/2133251353568768000/img/5xtZVaQHFi5rmx4M.jpg",
+     "alt": "LangChain 推文配图（1/1）"
+    }
+   ]
+  },
+  {
+   "stars": 3,
+   "cat": "数据分析",
+   "summary": "作者称以近 1MB 的幅度打破 Wikipedia 压缩纪录，几乎是此前两次改进之和的两倍，诀窍是放大 test-time compute 并加入少量 weight space programming。",
+   "quote": "“I just broke the Wikipedia compression record by nearly an entire megabyte”",
+   "reason": "压缩纪录大幅刷新且给出方法要点",
+   "url": "https://x.com/deepaksinghml/status/2133255106996965876",
+   "author": "deepaksinghml",
+   "images": [
+    {
+     "src": "https://pbs.twimg.com/media/HZrVUkfWQAAPWAH?format=jpg&name=small",
+     "thumb": "https://pbs.twimg.com/media/HZrVUkfWQAAPWAH?format=jpg&name=small",
+     "alt": "deepaksinghml 推文配图（1/1）"
+    }
+   ]
+  },
+  {
+   "stars": 3,
+   "cat": "数据分析",
+   "summary": "SWE-PreTrain 的 nano agent 可后训练：124 步 RL 后，341M 模型在 91 个 SWE-bench Verified 任务上 pass@1 从 29.5% 升到 46.0%，RL 主要教会它完成工作并提交 patch 而非卡住。",
+   "quote": "“after 124 RL steps, our 341M model goes from 29.5% to 46.0% pass@1”",
+   "reason": "小模型 RL 后训练的具体增益与机制解释",
+   "url": "https://x.com/wenhaocha1/status/2133245598820356341",
+   "author": "wenhaocha1",
+   "images": [
+    {
+     "src": "https://pbs.twimg.com/media/HZrNdiabcAA0mii?format=jpg&name=small",
+     "thumb": "https://pbs.twimg.com/media/HZrNdiabcAA0mii?format=jpg&name=small",
+     "alt": "wenhaocha1 推文配图（1/2）"
+    },
+    {
+     "src": "https://pbs.twimg.com/amplify_video_thumb/2129788665169620993/img/EWoLHe_ErwJg1Wfh?format=jpg&name=240x240",
+     "thumb": "https://pbs.twimg.com/amplify_video_thumb/2129788665169620993/img/EWoLHe_ErwJg1Wfh?format=jpg&name=240x240",
+     "alt": "wenhaocha1 推文配图（2/2）"
+    }
+   ]
+  },
+  {
+   "stars": 3,
+   "cat": "数据分析",
+   "summary": "Google 把新 AI 交给 5 名安全研究员 48 小时，挖出关键互联网系统 100 多个零日漏洞；Wiz 将其接入 AI 攻击工具后，在其他 Agent 已花 370 多（原文截断）的目标上继续突破。",
+   "quote": "“they came back with over 100 zero-day bugs”",
+   "reason": "量化展示前沿模型在漏洞挖掘上的实际战力。",
+   "url": "https://x.com/alex_prompter/status/2133234632992711063",
+   "author": "alex_prompter",
+   "images": [
+    {
+     "src": "https://pbs.twimg.com/media/HZq_K4kaAAALhMB?format=png&name=small",
+     "thumb": "https://pbs.twimg.com/media/HZq_K4kaAAALhMB?format=png&name=small",
+     "alt": "alex_prompter 推文配图（1/1）"
+    }
+   ]
+  },
+  {
+   "stars": 3,
+   "cat": "数据分析",
+   "summary": "π₁ 物理任务时域评测（300 个提示）：8 个月前的最佳模型只能解决 39 秒任务，π₁ 达到 6 分 53 秒，机器人模型可执行任务时长跃升约十倍。",
+   "quote": "“π₁ gets 6 min 53 sec”",
+   "reason": "用任务时域量化具身模型进步，数字具体且可比。",
+   "url": "https://x.com/wenhaocha1/status/2133229781030486521",
+   "author": "wenhaocha1",
+   "images": [
+    {
+     "src": "https://pbs.twimg.com/media/HZrBLk9bkAAK80-?format=jpg&name=small",
+     "thumb": "https://pbs.twimg.com/media/HZrBLk9bkAAK80-?format=jpg&name=small",
+     "alt": "wenhaocha1 推文配图（1/2）"
+    },
+    {
+     "src": "https://pbs.twimg.com/media/HZq2SaUaQAA1Xya?format=png&name=120x120",
+     "thumb": "https://pbs.twimg.com/media/HZq2SaUaQAA1Xya?format=png&name=120x120",
+     "alt": "wenhaocha1 推文配图（2/2）"
+    }
+   ]
+  },
+  {
+   "stars": 3,
+   "cat": "开源项目",
+   "summary": "FTQ（Flexible Trellis Quantization）正式开源，为本地 AI 推理设计，称建模精度超越 GGUF，支持 1–8 bpw 共 57 档、混合位宽与非规则张量形状。",
+   "quote": "“1–8 bpw，步进 0.125，共 57 档”",
+   "reason": "本地推理量化格式的新开源选项，规格具体。",
+   "url": "https://x.com/FeitengLi/status/2133220479670374670",
+   "author": "FeitengLi",
+   "images": [
+    {
+     "src": "https://pbs.twimg.com/media/HZq4shWWgAE7Hy2?format=jpg&name=small",
+     "thumb": "https://pbs.twimg.com/media/HZq4shWWgAE7Hy2?format=jpg&name=small",
+     "alt": "FeitengLi 推文配图（1/2）"
+    },
+    {
+     "src": "https://pbs.twimg.com/media/HZq4b2XWwAE-31O?format=jpg&name=small",
+     "thumb": "https://pbs.twimg.com/media/HZq4b2XWwAE-31O?format=jpg&name=small",
+     "alt": "FeitengLi 推文配图（2/2）"
+    }
+   ]
+  },
+  {
+   "stars": 3,
+   "cat": "数据分析",
+   "summary": "独立数据称 Kimi 仍是开源权重模型之王，DeepSeek V4.1 效率领先；最佳开源模型仍落后闭源前沿 106 天。",
+   "quote": "“The best open source model is still 106 days behind”",
+   "reason": "用天数直观量化开源与闭源的差距。",
+   "url": "https://x.com/rasbt/status/2133220068377157641",
+   "author": "rasbt",
+   "images": [
+    {
+     "src": "https://pbs.twimg.com/media/HZq4O-1WYAANbjN?format=jpg&name=small",
+     "thumb": "https://pbs.twimg.com/media/HZq4O-1WYAANbjN?format=jpg&name=small",
+     "alt": "rasbt 推文配图（1/1）"
+    }
+   ]
+  },
+  {
+   "stars": 3,
+   "cat": "数据分析",
+   "summary": "Text Arena 新第一：OpenAI 的 GPT-6.3 Astra (Max) 以 1549 分登顶，领先第二名 Gemini 4 Carbon (High) 21 分、第三名 Gemini 4 Argon (High) 26 分、第四名 Muse Wonder (Max) 36 分。",
+   "quote": "“The Text Arena has a new #1: GPT-6.3 Astra (Max) from”",
+   "reason": "权威竞技场排名与分差一目了然。",
+   "url": "https://x.com/arena/status/2132948985224794121",
+   "author": "arena",
+   "images": [
+    {
+     "src": "https://pbs.twimg.com/media/HZnBFb-agAApBmd?format=jpg&name=small",
+     "thumb": "https://pbs.twimg.com/media/HZnBFb-agAApBmd?format=jpg&name=small",
+     "alt": "arena 推文配图（1/1）"
+    }
+   ]
+  },
+  {
+   "stars": 2,
+   "cat": "教程经验",
+   "summary": "Codex 可并行运行多个子代理分工处理同一任务，各自在独立线程工作，主代理汇总结果，帖子给出组建专家团队的配置步骤。",
+   "quote": "“Codex can run subagents in parallel: each one gets one job and works in its own thread”",
+   "reason": "可直接照着搭建 Codex 多代理分工流程。",
+   "url": "https://x.com/free_ai_guides/status/2133306206643229169",
+   "author": "free_ai_guides",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "数据分析",
+   "summary": "DeepSeek Flash 1214 的 Terminal-Bench 4.1 从 39.2 涨到 61.1，作者指出提升部分来自工具并行调用而非模型本身，本地部署需确认推理引擎支持并行调工具。",
+   "quote": "“涨的分有一部分记在工具那层，不全在模型本身。”",
+   "reason": "提醒 benchmark 涨分要拆分模型与工具层贡献，本地部署有明确核对项。",
+   "url": "https://x.com/KakaluoteW45042/status/2133305954745843876",
+   "author": "KakaluoteW45042",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "重大动态",
+   "summary": "Anthropic 前 safeguards 研究负责人宣誓证词称 Opus 4 发布时带 safeguard 漏洞、安全关切只得到 Slack 表情回应，与当下以安全为由限制开源权重模型的呼声形成反讽。",
+   "quote": "“Opus 4 shipped with safeguard vulnerabilities”",
+   "reason": "涉及前沿模型安全治理的一手证词线索。",
+   "url": "https://x.com/Hesamation/status/2133289485358289111",
+   "author": "Hesamation",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "开源项目",
+   "summary": "NVIDIA 开源分析 Agent 失败原因的工具 AutoFA，作者称其实用，并指出 NVIDIA 近期持续发布开源模型和项目。",
+   "quote": "“这次又开源了一个分析 agent 失败原因的工具 AutoFA”",
+   "reason": "Agent 失败归因是落地刚需，开源工具可直接试用。",
+   "url": "https://x.com/Xudong07452910/status/2133281681599590828",
+   "author": "Xudong07452910",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "优质资源",
+   "summary": "作者公开 Dot 使用 Astra 子代理的系统提示词 gist，含各等级子代理命名、任务完成签名、反病态防御性约束及 MIT 公理设计与奥卡姆剃刀约束。",
+   "quote": "“增加了MIT公理设计与奥卡姆剃刀的约束”",
+   "reason": "可直接参考改造的子代理系统提示词范本。",
+   "url": "https://x.com/goldengrape/status/2133279926992437405",
+   "author": "goldengrape",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "优质资源",
+   "summary": "帖子汇总 4 个可免费下载运行的药物发现开源 AI 模型，首个是 Boltz-1，被称为首个完全开源的该类模型，面向学生和研究者。",
+   "quote": "“4 open AI models built for drug discovery, all FREE to download and run.”",
+   "reason": "科学计算方向的开源模型入门清单。",
+   "url": "https://x.com/alex_verem/status/2133276235128307903",
+   "author": "alex_verem",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "Claude Code 把压缩摘要挪到后台提前写、上下文未满就备好，代价从等待时间转为 token 消耗，长会话 Max 用户月底会有看不见的额度消耗。",
+   "quote": "“以前花的是你的时间，现在花的是 token”",
+   "reason": "揭示后台预压缩的隐性成本，长会话用户需留意额度。",
+   "url": "https://x.com/KakaluoteW45042/status/2133275681249476738",
+   "author": "KakaluoteW45042",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "优质资源",
+   "summary": "帖子以 8 张图汇总顶级 AI 团队替代易幻觉 RAG 的 8 种架构，主张停止上线会幻觉的 RAG。",
+   "quote": "“These 8 architectures are what top AI teams use instead”",
+   "reason": "RAG 架构选型的图示清单，适合对照自查。",
+   "url": "https://x.com/LimestoneHQ/status/2133275243292832227",
+   "author": "LimestoneHQ",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "数据分析",
+   "summary": "Cloudflare 签下史上最大订单：一家未具名美国 AI 公司 7 年支付超过 86 亿美元，其中 79 亿美元用于计算容量。",
+   "quote": "“will pay it more than $8.6 billion over seven years”",
+   "reason": "AI 算力需求外溢到边缘云厂商的标志性大单数据。",
+   "url": "https://x.com/mark_k/status/2133274380637528556",
+   "author": "mark_k",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "教程经验",
+   "summary": "作者给出验证模型是否真看懂视频的三段测试法：快动作问瞬间如何发生、倒放看能否说出顺序反了、音画错位看能否发现，指出很多模型只是抽帧加字幕。",
+   "quote": "“画面像连环画，声音像剧本。”",
+   "reason": "可复用的视频理解能力验真方法，避免被宣传页误导。",
+   "url": "https://x.com/KakaluoteW45042/status/2133269051157914000",
+   "author": "KakaluoteW45042",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "教程经验",
+   "summary": "在 ChatGPT 里加 fal 插件、用 GPT-6.3 Astra 给参考图，经 Tripo H3.5 生成全部 3D 模型，再写出整个 Three.js 浏览器游戏并可直接游玩。",
+   "quote": "“it generated all 3D models using Tripo H3.5 through fal, then wrote the entire game in Three.js”",
+   "reason": "完整的 AI 生成游戏工作流，可直接复现尝试",
+   "url": "https://x.com/egeberkina/status/2133264343282413905",
+   "author": "egeberkina",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "硬核工具",
+   "summary": "systemone API 背后是两个模型：状态须为 OpenAI completions/Anthropic messages 格式的聊天历史，支持最高 5M 输入 token、纯文本、10 个问题、每题最多 16 个选项。",
+   "quote": "“up to 5M input tokens, text only, 10 questions, up to 16 options”",
+   "reason": "给出了该 API 的具体输入规格，便于评估接入",
+   "url": "https://x.com/veryboldbagel/status/2133262495120765316",
+   "author": "veryboldbagel",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "数据分析",
+   "summary": "作者公开 Artideck 运营数据：排除自己后发布量少 58%，真实数据为 268 位用户、129 位近 30 天发布者、4,558 次版本发布、15 位付费用户、5.6% 付费转化率、$72.50 MRR。",
+   "quote": "“268 位用户”",
+   "reason": "独立产品真实运营数据，含付费转化与 MRR",
+   "url": "https://x.com/__oQuery/status/2133260482035560486",
+   "author": "__oQuery",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "Claude 出礼品卡后，Folyd 三小时搭出卖卡页面、发帖 10 分钟来首单；作者认为订阅额度转售的供需本就存在，官方每开一道口中间层几小时就能长出来。",
+   "quote": "“官方每开一道小口，中间层几个小时就能长出来”",
+   "reason": "对订阅转售中间层形成速度的犀利观察",
+   "url": "https://x.com/KakaluoteW45042/status/2133258550382338149",
+   "author": "KakaluoteW45042",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "优质资源",
+   "summary": "论文 Just-in-Time Worlds：一个随你所到之处生长的 Agentic World Model，附 Hugging Face 论文链接。",
+   "quote": "“An Agentic World Model That Grows Where You Go”",
+   "reason": "世界模型方向的新论文，值得跟踪",
+   "url": "https://x.com/_akhaliq/status/2133258351509405766",
+   "author": "_akhaliq",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "数据分析",
+   "summary": "作者模拟 UBI：覆盖 102 个国家、逐年推演 AI 与机器人接管工作，到 2036 年模型可为美国、加拿大和西欧大部分地区每人每月至少发 $2,000。",
+   "quote": "“I simulated it. 102 countries, year by year”",
+   "reason": "用可量化模拟讨论 UBI 可行性",
+   "url": "https://x.com/Agusx1211/status/2133256046626095237",
+   "author": "Agusx1211",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "数据分析",
+   "summary": "对比 1,000 张约 1MP 图片成本：GPT Image 2（medium）$53、Nano Banana 3 $33.60、Seedream 5.5 $20、Pruna P-Image-2（quality）$8，且 Pruna 首期降至 $4。",
+   "quote": "“1,000 images at ~1MP”",
+   "reason": "图像生成选型的具体价格对照",
+   "url": "https://x.com/alex_prompter/status/2133255729939144740",
+   "author": "alex_prompter",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "作者在真实公司落地 agentic 系统后提出：若 LLM 承担 AI agent 超过 20% 的步骤，生产环境就会失败，可靠性几乎不来自更好的模型。",
+   "quote": "“if an LLM is running more than 20% of the steps in your AI agent, it will fail in production”",
+   "reason": "来自落地经验的 agent 可靠性判断",
+   "url": "https://x.com/mardehaym/status/2133250302224760898",
+   "author": "mardehaym",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "行业动态",
+   "summary": "12 月 14 日 Anthropic、OpenAI 和 Meta 联合披露跨国骗招案：莫斯科至少 52 人的空壳软件公司 Skala Technologies 把大模型当后台技术与行政外包，将低收入国家求职者骗到俄罗斯上前线。",
+   "quote": "“莫斯科一家至少 52 人的空壳软件公司 Skala Technologies”",
+   "reason": "三家 AI 公司联合披露的模型滥用案例",
+   "url": "https://x.com/dotey/status/2133248675413438975",
+   "author": "dotey",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "开源 ADE 项目 Orca 不到 9 个月冲破 17.7 万颗星、Meta 收购同领域 Conductor，作者讨论开发者是否必须赶紧学一人指挥十几个编程 agent 的 ADE 工作方式。",
+   "quote": "“开源 ADE 项目 Orca 不到 9 个月就冲破 17.7 万颗星”",
+   "reason": "直面编程 agent 编排焦虑，有具体生态数据",
+   "url": "https://x.com/grapeot/status/2133247282393100765",
+   "author": "grapeot",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "开源项目",
+   "summary": "Ai2 在 Hugging Face 发布 MolmoWeb2 2B stage 2 checkpoint：看截图并执行浏览器动作来完成任务的多模态 web agent。",
+   "quote": "“A multimodal web agent that looks at screenshots and takes browser actions”",
+   "reason": "2B 小模型做网页 agent，可直接下载试用",
+   "url": "https://x.com/HuggingPapers/status/2133246909187797384",
+   "author": "HuggingPapers",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "硬核工具",
+   "summary": "作者用 Gemini 4 Neon 构建了 $240 Adobe 工具的免费本地替代品：多个小开源模型在笔记本本地运行、100% 离线且私密，甚至比原工具多出额外功能。",
+   "quote": "“multiple small open models”",
+   "reason": "本地离线替代付费工具的完整案例",
+   "url": "https://x.com/itsPaulAi/status/2133246778313191708",
+   "author": "itsPaulAi",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "重大动态",
+   "summary": "Axiom 与 OpenSSL Foundation 合作，把形式化软件验证带向真实软件，起点是保护 32 亿台设备的 OpenSSL。",
+   "quote": "“starting with the software securing 3.2 billion devices”",
+   "reason": "形式化验证落到关键基础设施",
+   "url": "https://x.com/axiommathai/status/2133246736760242215",
+   "author": "axiommathai",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "硬核工具",
+   "summary": "Nano Banana 3 已在美国以外地区上线 CapCut Web，Seedance 2.6 将在 CapCut 首发；年付 Ultra 首购价下生图约 0.012 美元/张。",
+   "quote": "“Nano Banana 3 image generation costs about $0.012 per image”",
+   "reason": "有明确上线范围、后续模型和单张成本，可直接评估试用。",
+   "url": "https://x.com/servasyy_ai/status/2133239308991742440",
+   "author": "servasyy_ai",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "3060 跑 552B 模型的量化包达 249GB，多数专家权重只能放固态硬盘，瓶颈是读盘而非算力；6 tok/s 聊天够用，但接 Claude Code 时几万 token 上下文的首字延迟原帖未测。",
+   "quote": "“卡的不是算力，是读盘”",
+   "reason": "戳破本地跑大模型的显存叙事，指出 TTFT 才是关键指标。",
+   "url": "https://x.com/KakaluoteW45042/status/2133238713639649507",
+   "author": "KakaluoteW45042",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "对 JEPA 的谱分析：其预测器本质是条件期望，在归一化下最优编码器张成 p(x'|x,m)/p(x') 的顶部奇异函数，即 JEPA 是伪装的 SVD。",
+   "quote": "“turns out it's an SVD in disguise”",
+   "reason": "给 JEPA 一个可检验的数学刻画，理解其表征学习机制。",
+   "url": "https://x.com/daibond_alpha/status/2133238224923279637",
+   "author": "daibond_alpha",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "重大动态",
+   "summary": "传 OpenAI 硬件节奏：2027 年推徽章、无屏音响、AI 录音笔，2028 年可能推 AI 眼镜和 AI 手机，2029 年计划人形机器人，正面切入苹果的 C 端硬件地盘。",
+   "quote": "“2027年开始推出类似徽章、无屏音响、AI录音笔等”",
+   "reason": "若属实是模型厂商向消费硬件的全面扩张路线图。",
+   "url": "https://x.com/xingpt/status/2133237193271624071",
+   "author": "xingpt",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "开源项目",
+   "summary": "OpenAI Skydive 的开源替代 Freefall 已发布（github.com/walidboulanouar/freefall），可绑定不同大模型 API，实现同样的言出法随效果。",
+   "quote": "“OpenAI Skydive 的开源替代 Freefall”",
+   "reason": "刚发布就被逆向出开源版，可自带模型 API 直接上手。",
+   "url": "https://x.com/binghe/status/2133235788938887451",
+   "author": "binghe",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "三条动态连看：Google 禁用 B 端 Agent 免费使用 Gmail、Sheets 等办公套件，ChatGPT 推出自设 Dotmail，Claude 大力推广 Claude Sheet/Docs，办公套件成兵家必争之地。",
+   "quote": "“办公套件成为兵家必争之地”",
+   "reason": "把分散新闻串成办公入口争夺战的清晰判断。",
+   "url": "https://x.com/xingpt/status/2133234574172061880",
+   "author": "xingpt",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "数据分析",
+   "summary": "Higgsfield 用 700 多名创作者换来 3.5 亿+有机播放，Krea 用 150 名创作者换来 8000 万+播放，均在不到 8 周内完成，AI 工具刷屏靠的是创作者矩阵而非单条爆款。",
+   "quote": "“Higgsfield did 700+ creators for 350M+ organic views”",
+   "reason": "有具体投入产出数据的 AI 产品增长打法。",
+   "url": "https://x.com/EXM7777/status/2133232730007871950",
+   "author": "EXM7777",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "硬核工具",
+   "summary": "Command Code 上线 Agentic Session Messaging：多个会话可互相通信、跨仓库协调、一起调试，用户不再当终端之间的复制粘贴层。",
+   "quote": "“You're no longer the copy-paste layer between terminals”",
+   "reason": "多 Agent 会话协作的落地功能，解决真实工作流痛点。",
+   "url": "https://x.com/CommandCodeAI/status/2133230984468599280",
+   "author": "CommandCodeAI",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "重大动态",
+   "summary": "据称 Anthropic 把整个 API 从 Python 迁到 Rust 且主要由 Claude Agent 完成：CPU 降 70%、首 token 快 20%、零停机，新核心约一周写成。",
+   "quote": "“70% less CPU / 20% faster first token / Zero downtime”",
+   "reason": "若属实是 Agent 大规模重构生产系统的标志性案例。",
+   "url": "https://x.com/free_ai_guides/status/2133230973445960152",
+   "author": "free_ai_guides",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "教程经验",
+   "summary": "让编码 Agent 像真实用户一样点遍每个新功能并录制视频：写代码前先把任务转成 storyboard，发布前看视频而非信任“done, tested, works”。",
+   "quote": "“You watch that video before you ship”",
+   "reason": "可落地的 Agent 验收方法，补上自测不可信的短板。",
+   "url": "https://x.com/alex_prompter/status/2133230935806288383",
+   "author": "alex_prompter",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "数据分析",
+   "summary": "麦肯锡 2026 年 8 月《AI 现状》称 94% 企业尚未从 AI 获得可观价值；但 20 家传统巨头 3 年稳定期 EBITDA 平均增 20%，1–2 年现金净贡献转正。",
+   "quote": "“94% 的企业，至今没从 AI 里赚到可观价值”",
+   "reason": "同一报告内对照出 AI 价值分化，有具体数字支撑。",
+   "url": "https://x.com/UncleJAI/status/2133230620713312453",
+   "author": "UncleJAI",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "教程经验",
+   "summary": "Addy Osmani 让 Claude Code 自测自写滑雪游戏跑了 36 局没找到 bug，漏掉的是庆祝动画中暂停再重开导致成绩不存；抓住它的是 18 行状态机模型。",
+   "quote": "“让 Agent 测试，先列它永远不会做的动作，bug 就爱藏在那”",
+   "reason": "点明 Agent 自测的盲区与补法，经验可直接复用。",
+   "url": "https://x.com/KakaluoteW45042/status/2133229963952443585",
+   "author": "KakaluoteW45042",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "硬核工具",
+   "summary": "Artideck 把日历、带泳道的看板等视图直接做进表格，同一份含日期、状态、负责人的发版计划无需再让 Agent 另写一份。",
+   "quote": "“所以我们把这几种视图直接做进了表格”",
+   "reason": "同一份数据多视图呈现，减少 Agent 重复生成。",
+   "url": "https://x.com/__oQuery/status/2133222062873592199",
+   "author": "__oQuery",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "教程经验",
+   "summary": "判断中转站是否掺水不能只看一次捏大肥鱼翻车（9 个里 2 个像），应同提示词在官方与中转各跑两遍，差距稳定再下结论。",
+   "quote": "“同一条提示词，官方和中转各跑两遍，差距稳定再下结论”",
+   "reason": "给出可复现的对照测试方法，避免误判工具环境问题。",
+   "url": "https://x.com/KakaluoteW45042/status/2133221118526079355",
+   "author": "KakaluoteW45042",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "教程经验",
+   "summary": "MengTo 录制 40 分钟教程，用 three.js 与 Astra 6.3 搭建个人 3D 网站，并放出 3D Skills 的 GitHub 仓库与完整视频。",
+   "quote": "“I recorded a 40-min tutorial on how I built my personal 3D website”",
+   "reason": "教程、技能仓库与成品站点齐全，可直接复刻。",
+   "url": "https://x.com/MengTo/status/2133204050242113982",
+   "author": "MengTo",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "教程经验",
+   "summary": "本地免费 AI 研究团队搭建法：装 Ollama 拉 qwen3:4b（适配普通 8 GB 笔记本），再装 crewAI，全程不把文件发到云端。",
+   "quote": "“ollama pull qwen3:4b fits a normal 8 GB laptop”",
+   "reason": "低门槛的本地多 Agent 方案，含具体模型与硬件要求。",
+   "url": "https://x.com/alex_verem/status/2133199478429737344",
+   "author": "alex_verem",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "重大动态",
+   "summary": "Seedance 2.6 不支持 45s 直出，但支持原生 4K 输出。",
+   "quote": "“Seedance 2.6  居然不支持45s直出，但是支持原生4K输出”",
+   "reason": "视频模型关键规格一句话说清。",
+   "url": "https://x.com/berryxia/status/2133197836007428119",
+   "author": "berryxia",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "开源项目",
+   "summary": "OpenDesign TV 正式开源，本地可跑 AI 短剧/漫剧工作台：Codex/CC 直接操作画布、200+ 短剧模板、22 种 Agent、631+ 模型、内建 Rust 版 Blender 做 3D。",
+   "quote": "“200+ 短剧模板可套用”",
+   "reason": "开源平替 Higgsfield 与 LibTV，功能清单具体可试。",
+   "url": "https://x.com/k6qnbd/status/2133189581881159717",
+   "author": "k6qnbd",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "重大动态",
+   "summary": "称自 2027 年 2 月 1 日起，非 Gemini 的 AI Agent 将失去 Gmail、Drive、Calendar 的直接访问，需经 Google 的 MCP 服务器或命令行工具，否则被限在免费档。",
+   "quote": "“From February 1, 2027, AI agents that aren't Gemini lose direct access”",
+   "reason": "若属实将显著改变第三方 Agent 的生态接入方式。",
+   "url": "https://x.com/alex_verem/status/2133187386595053814",
+   "author": "alex_verem",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "称 2026 年 10 月 Anthropic 的 AI Agent 一个下午完成的工作量，相当于整个 3 月的总和，并讨论这一增速延续的含义。",
+   "quote": "“accomplishing in a single afternoon as much work as they had accomplished during the entire month of march”",
+   "reason": "用具体对比呈现 Agent 能力增速。",
+   "url": "https://x.com/IterIntellectus/status/2133176364886839569",
+   "author": "IterIntellectus",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "数据分析",
+   "summary": "15 万美元黑客松收官数据：7,898 名参与者、131 个国家、总营收 $904,130，312 人赚钱、42 人超 $1,000、11 人超 $10,000。",
+   "quote": "“7,898 participants”",
+   "reason": "AI 创业黑客松的完整营收分布数据。",
+   "url": "https://x.com/marclou/status/2133165997481976078",
+   "author": "marclou",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "开源项目",
+   "summary": "Omega 是 Future AGI 开源（Apache 2.0）的 Agent 平台，给定目标后可持续推进，无需租用封闭平台。",
+   "quote": "“Open source from Future AGI, under the Apache License 2.0”",
+   "reason": "开源自托管 Agent 平台的又一选择。",
+   "url": "https://x.com/alex_verem/status/2133155689434591540",
+   "author": "alex_verem",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "重大动态",
+   "summary": "Claude Duet 走出研究预览，可自主查邮箱与日历，在你开口前就开始处理收件箱分类与会议准备。",
+   "quote": "“Claude can now check your email and calendar on its own”",
+   "reason": "主动式办公 Agent 落地的重要动态。",
+   "url": "https://x.com/alex_prompter/status/2133151405825560759",
+   "author": "alex_prompter",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "驳斥“Astra 6.3 能破解打码”：马赛克是不可逆的多对一信息销毁，按数据处理不等式，模型再强也无法还原已丢失信息。",
+   "quote": "“马赛克本质上是一个不可逆的“多对一”信息销毁过程”",
+   "reason": "用信息论原理戳破 AI 还原马赛克的谣言。",
+   "url": "https://x.com/DLKFZWilliam2/status/2133127263289835704",
+   "author": "DLKFZWilliam2",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "优质资源",
+   "summary": "MIT 免费开放 10 门 AI 课程，无需学费、申请或注册，清单含 AI 101、Python 入门与人工智能等 OCW 课程链接。",
+   "quote": "“MIT is giving away 10 of its AI courses for free”",
+   "reason": "免费名校课程清单可直接收藏按路径学习。",
+   "url": "https://x.com/free_ai_guides/status/2133125032226562366",
+   "author": "free_ai_guides",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "硬核工具",
+   "summary": "Gemini 现可通过 MCP 连接用户自己的应用，每个应用用一条链接添加一次，即可读取数据并更新工具，免去复制粘贴。",
+   "quote": "“Gemini now connects to your own apps through MCP”",
+   "reason": "MCP 正成为 AI 连接外部应用的标准接口。",
+   "url": "https://x.com/alex_prompter/status/2133125023334580674",
+   "author": "alex_prompter",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "数据分析",
+   "summary": "预测 2027 年多数公司 AI agent 将多于员工：Anthropic 已有约 43,000 个 agent 对约 5,300 人，公开频道中人相关消息占比从 3 月 97% 升至 10 月 99% 以上。",
+   "quote": "“About 43,000 agents work there at once, with roughly 5,300 people”",
+   "reason": "有具体规模数据的 agent 组织形态样本。",
+   "url": "https://x.com/alex_prompter/status/2133113654338015445",
+   "author": "alex_prompter",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "实测 Gemini Agent 后打分：Muse 产品力 100 分、ChatGPT Dots 30 分、Gemini Agent 仅 1 分，认为其只是限定低档模型的 Gemini Task 单会话版。",
+   "quote": "“如果产品力 Muse 是 100 分，那么 ChatGPT Dots 是 30 分，Gemini Agent 是 1 分”",
+   "reason": "一线横向体验对比，判断干脆有参考价值。",
+   "url": "https://x.com/9hills/status/2133113349248545130",
+   "author": "9hills",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "教程经验",
+   "summary": "分享在 Dot 中把 Astra 用作子 agent 的落地配置：经 ChatGPT 设置的 Personalization → dot → Custom instructions 写入 Execution Policy，要求所有请求用 Dots 与子 agent 完成。",
+   "quote": "“This is the approach I settled on for using Astra as a sub-agent in Dot”",
+   "reason": "可直接照抄的 agent 编排配置经验。",
+   "url": "https://x.com/otsune/status/2133086139070533794",
+   "author": "otsune",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "行业动态",
+   "summary": "GIMP 项目全面禁止 AI 生成内容贡献，代码、文本、图片均不允许，宣称是“由人类为人类做的项目”且零容忍。",
+   "quote": "“The GIMP project has banned all AI contributions”",
+   "reason": "知名开源项目对 AI 贡献的强硬立场具风向标意义。",
+   "url": "https://x.com/LundukeJournal/status/2133083320426598527",
+   "author": "LundukeJournal",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "解读麦肯锡 2027 CHRO 全卷 94 页、10 篇文章的收官篇：仅 493 词却指出企业方向错误——别问员工如何适应 AI，应问工作本身如何重新设计，并提到 57% 现有工作活动估算。",
+   "quote": "“别再问“员工怎么适应 AI”了，该问“工作本身怎么重新设计””",
+   "reason": "把 AI 转型焦点从培训拉回工作重构。",
+   "url": "https://x.com/UncleJAI/status/2133078958677922301",
+   "author": "UncleJAI",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "重大动态",
+   "summary": "字节 Seedance 3.0 将于明年年初发布，现场播放了由李连杰亲自执导的 Seedance 2.6 武打动作片，效果被评价非常不错。",
+   "quote": "“字节 Seedance 3.0 明年年初发布”",
+   "reason": "国产视频模型下一代发布时间与实机效果信号。",
+   "url": "https://x.com/CuiMao/status/2133056097275797732",
+   "author": "CuiMao",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "硬核工具",
+   "summary": "OpenClaw 大幅提速：模型选择器 2.9s→28ms、打开归档聊天 1.17s→10ms、10,000 个会话重启 50.8s→7.3s，运行 openclaw update 即可。",
+   "quote": "“Model picker: 𝟸.𝟿s → 𝟸𝟾ms”",
+   "reason": "有量化性能数据的实用工具更新。",
+   "url": "https://x.com/obviyus/status/2133045702846500912",
+   "author": "obviyus",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "数据分析",
+   "summary": "使用 AI 的科学家平均每周节省 8 小时，三分之二称 AI 让其能攻克原本不可能的研究问题；但更多人称 AI 把研究推向更安全而非更冒险的方向。",
+   "quote": "“scientists using AI report saving an average of 8 hours a week”",
+   "reason": "数据揭示 AI 提效与研究保守化的悖论。",
+   "url": "https://x.com/emollick/status/2133041357723664392",
+   "author": "emollick",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "硬核工具",
+   "summary": "Simon Willison 用新的 Sprites 2.0 沙箱平台为 Datasette Agent 加上沙箱代码执行，并发布了视频演示。",
+   "quote": "“I used the new Sprites 2.0 sandboxing platform to add sandboxed code execution to Datasette Agent”",
+   "reason": "agent 沙箱执行的真实落地案例。",
+   "url": "https://x.com/simonw/status/2133026223786012790",
+   "author": "simonw",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "同词曲拉平音量对比谷歌 Lyria 4 与 Suno：Lyria 4 干净但平木像念词、前奏空跑 28 秒，与 Suno 的戏腔感染力差距仍大，提醒勿轻信自媒体吹捧。",
+   "quote": "“Lyria 4 听着是干净，但又平又木像念词，光前奏就空跑了 28 秒”",
+   "reason": "控制变量的实测对比，戳破营销话术。",
+   "url": "https://x.com/servasyy_ai/status/2133011934090059990",
+   "author": "servasyy_ai",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "前沿 AI 的反直觉转变：模型全生命周期中 RL 烧掉的算力已与服务所有用户的总推理算力相当甚至超过，数据竞赛正从网页抓取与语料清洗转向别处。",
+   "quote": "“the compute burned on RL is now rivaling—or exceeding—the total inference compute”",
+   "reason": "指出算力结构正在根本性迁移。",
+   "url": "https://x.com/staylucid9/status/2132993324537856080",
+   "author": "staylucid9",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "重大动态",
+   "summary": "汇总过去 48 小时 Anthropic、OpenAI、Google、Meta 的大量 AI 发布，列出 10 件大事，其一是 Anthropic 联合创始人 Jack Clark 称公司认为奇点已在今夏发生。",
+   "quote": "“A TON of AI announcements from Anthropic, OpenAI, Google, and Meta in the past 48 hours”",
+   "reason": "一帖看全四巨头 48 小时动态。",
+   "url": "https://x.com/rowancheung/status/2132977919509324082",
+   "author": "rowancheung",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "重大动态",
+   "summary": "Codex for OSS 计划 9 月已续期且名额翻倍至 10,000 个，含六个月 ChatGPT Pro（现含 6.3 Astra 的 3 倍用量），可申请或重新申请。",
+   "quote": "“we renewed the Codex for OSS program in September and doubled the number of available grants (to 10,000)”",
+   "reason": "开源开发者可直接申请的实在福利。",
+   "url": "https://x.com/charliermarsh/status/2132966720578953538",
+   "author": "charliermarsh",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "教程经验",
+   "summary": "让 agent 记忆遵循“忘掉这个/暂时不用”的核心原则：记忆指令必须改变实际存储，若把“忘掉我的地址”存成又一条记忆，地址仍会被检索到；并引用 MemCtrl（arXiv）的数据。",
+   "quote": "“A memory instruction has to change what's stored”",
+   "reason": "直击 agent 记忆删除的常见实现误区且有论文支撑。",
+   "url": "https://x.com/rryssf/status/2132962197571817610",
+   "author": "rryssf",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "硬核工具",
+   "summary": "Epochal 发布 Search 与 Fetch API，可无需创建账号直接接入 Claude Code，终端运行 claude mcp add --transport http epochal 即可，不必再为 agent 手动搜网页。",
+   "quote": "“Epochal just released its Search and Fetch APIs”",
+   "reason": "零注册给 agent 接搜索的低摩擦工具。",
+   "url": "https://x.com/alex_prompter/status/2132944782079168784",
+   "author": "alex_prompter",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "硬核工具",
+   "summary": "面向 AI 代理的视频剪辑工具 v2.video，被作者形容为 frameio 与 GitHub 的结合，帖子直接写给负责剪视频的代理看。",
+   "quote": "“It's like if frameio and github had”",
+   "reason": "代理剪视频这一新工作流的工具线索。",
+   "url": "https://x.com/rileybrown/status/2133305587739836837",
+   "author": "rileybrown",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "深度洞察",
+   "summary": "作者指出圈外人用 Claude 前要备备用安卓机、护照、外币卡和海外服务器，第一道墙在发出第一条消息之前而非提示词。",
+   "quote": "“圈外人用 AI 的第一道墙不在提示词，在发出第一条消息前。”",
+   "reason": "点出 AI 普及的真实门槛在访问条件而非使用技巧。",
+   "url": "https://x.com/KakaluoteW45042/status/2133301730070999043",
+   "author": "KakaluoteW45042",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "深度洞察",
+   "summary": "作者推测未来架构是 LLM+JEPA+RL+Harness，认为 LLM 的泛化能力负责为每个任务找关键表征且不坍缩，物理世界预训练不可能、只能靠语言语料压缩。",
+   "quote": "“会是LLM+JEPA+RL+Harness”",
+   "reason": "对 JEPA 与 LLM 结合路径的架构层思考。",
+   "url": "https://x.com/TaNGSoFT/status/2133298957568929940",
+   "author": "TaNGSoFT",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "深度洞察",
+   "summary": "作者实测评价 HY4 不是笨模型但很容易不假思索给出答案，速度快、结论快却基本藏着坑，使用时需十二分小心。",
+   "quote": "“绝对是一个很容易不假思索给出答案的模型”",
+   "reason": "来自实际使用的模型性格提醒，避免被快速结论误导。",
+   "url": "https://x.com/syhily/status/2133291206792900625",
+   "author": "syhily",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "优质资源",
+   "summary": "用 5 页图片整理 Prompt engineering 要点，适合快速查阅的提示词速查材料。",
+   "quote": "“Prompt engineering in 5 pages”",
+   "reason": "浓缩成 5 页的速查资源",
+   "url": "https://x.com/alex_prompter/status/2133262380209778980",
+   "author": "alex_prompter",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "优质资源",
+   "summary": "Anthropic Academy 的 21 门课程凭免费 Claude 账户可学，部分需付费计划或 API key，认证考试是单独的付费项目，推文给出路线图。",
+   "quote": "“Anthropic Academy's 21 courses are free with a free Claude account”",
+   "reason": "官方免费课程与认证路径整理",
+   "url": "https://x.com/free_ai_guides/status/2133246326058131563",
+   "author": "free_ai_guides",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "行业动态",
+   "summary": "一支 YC 团队做语音操控 AI 6 个月后撞上 Skydive 同款发布，崩溃反应走红后反而引来投资人关注和大公司收购 offer。",
+   "quote": "“很多投资人和创业者找到他们”",
+   "reason": "大厂同款发布对创业团队的冲击与反转，值得创业者参考。",
+   "url": "https://x.com/xingpt/status/2133243765251022875",
+   "author": "xingpt",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "教程经验",
+   "summary": "转述谷歌工程师 Sam Sheffer 的 Gemini 用法：不要把问题放提示词开头，先让它读完整篇文档，最后再提任务。",
+   "quote": "“先让它读完整篇文档，再在最后才提出任务”",
+   "reason": "长文档问答的提示词顺序小技巧，可直接试。",
+   "url": "https://x.com/threeaus/status/2133239038777901119",
+   "author": "threeaus",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "优质资源",
+   "summary": "小米与人民大学发布 AV-DuplexBench：全双工音视频对话基准，845 条片段、9 项任务，测实时助手在说话/沉默状态与音视频线索下何时该改变或保持行为。",
+   "quote": "“with 845 clips and 9 tasks”",
+   "reason": "实时多模态助手少有行为切换基准，可供评测参考。",
+   "url": "https://x.com/HuggingPapers/status/2133232635262509492",
+   "author": "HuggingPapers",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "深度洞察",
+   "summary": "互联网上大量教育内容如今由 Agent 写给 Agent 看：人→自己的 Agent→原始信息→对方 Agent→人，作者认为这反而高效。",
+   "quote": "“written by agents, for agents”",
+   "reason": "一句话点出内容生产与消费双双 Agent 化的趋势。",
+   "url": "https://x.com/eptwts/status/2133227417506340963",
+   "author": "eptwts",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "开源项目",
+   "summary": "作者用 6.3 把 neon-demo 第六层压到只有 2M，且大半是贴图和音乐，反问为何用 Agent 写五六百 M 的 slop。",
+   "quote": "“这次直接干到只有2M了，而且一大半是贴图和音乐”",
+   "reason": "附 GitHub 仓库，小体积 Demo 的具体例子。",
+   "url": "https://x.com/supermartian/status/2133219877787930633",
+   "author": "supermartian",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "教程经验",
+   "summary": "Nano Banana 3 全课程大纲：8K、精确尺寸、透明 PNG，以及 API 设置与 Google 工程师的 6 条提示规则等章节。",
+   "quote": "“what's new in Nano Banana 3 (8K, exact sizing, transparent PNGs)”",
+   "reason": "有时间戳章节的系统教程，方便按需跳看。",
+   "url": "https://x.com/EXM7777/status/2133208996999995602",
+   "author": "EXM7777",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "数据分析",
+   "summary": "作者此前分享把 6 个 Dots 席位锁定 GPT-6.3 Astra Max 的方法，面对暗中降模质疑，称今天跑了两轮测试来验证。",
+   "quote": "“So I ran two rounds of tests today to settle”",
+   "reason": "对模型降级争议做了实测跟进。",
+   "url": "https://x.com/yeemio/status/2133196736416117067",
+   "author": "yeemio",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "重大动态",
+   "summary": "传闻未具名 AI 实验室正以代号 black-swan 在 Higgsfield Arena 秘密测试新视频模型，盲测效果被称视觉上超越 Seedance 与 HappyWan，预计本周发布。",
+   "quote": "“An undisclosed AI lab is stealth testing a new video model under the codename `black-swan`”",
+   "reason": "视频模型新选手的早期信号，待官方确认。",
+   "url": "https://x.com/lyraxana/status/2132953920016097406",
+   "author": "lyraxana",
+   "images": []
+  }
+ ]
+},{
  "date": "2026-12-16",
  "dateLabel": "2026 年 12 月 16 日",
  "weekday": "星期三",
