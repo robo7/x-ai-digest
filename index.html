@@ -1548,6 +1548,949 @@
 
     <!-- Structured digest payload (supports future external lazy-loading via issue.archiveUrl) -->
     <script id="digest-data" type="application/json">{"meta":{"title":"X AI 每日精选","sources":"X 分组「AI大佬圈」（@shipsoon）与「AI」（@aegontara）近 24 小时推文","schedule":"每日 05:00 CST 更新"},"issues":[{
+ "date": "2026-12-19",
+ "dateLabel": "2026 年 12 月 19 日",
+ "weekday": "星期六",
+ "updatedAt": "2026-12-19 05:12 CST",
+ "headline": "GPT-Live-1.2 能听能说能看 · Helium 单任务成本 $1.25 · Anthropic 开源 Rattle",
+ "stats": {
+  "processed": 471,
+  "selected": 84,
+  "mustRead": 12
+ },
+ "brief": "今天四件事。一是实时多模态商品化：GPT-Live-1.2 同时听、说、看，API 按分钟计价。二是小模型拼 token 效率：Helium 单任务中位成本 1.25 美元、耗时降 43%。三是可靠性下沉：Anthropic 开源 Rattle 把正确性证明到机器码。四是成本账被算清：Claude 封号 87% 因违规，Claude Code 97.6% token 花在重读历史。",
+ "choices": [
+  {
+   "cat": "重大动态",
+   "title": "重大动态：OpenAI 发布 GPT-Live-1.2，能同时听、说、看",
+   "body": "GPT-Live-1.2 支持实时视频与屏幕共享，推理与指令遵循增强，新增 15 种 ChatGPT 声音；API 纯语音 0.05 美元/分钟、加实时视频 0.07 美元/分钟。全双工从音频扩到视频，实时多模态助手进入按分钟计价的商品化阶段。",
+   "url": "https://x.com/OpenAI/status/2133960979360985268",
+   "author": "OpenAI"
+  },
+  {
+   "cat": "数据分析",
+   "title": "数据分析：Gemini Helium 单任务中位成本 $1.25，耗时砍 43%",
+   "body": "Helium 标价与 Hydrogen 同为输入 1.50、输出 7.50 美元/百万 token，省钱靠少说废话、少乱改：单任务中位成本压到 1.25 美元、耗时降 43%，实测速度约 327 tok/s。小模型的竞争点从标价转向 token 效率。",
+   "url": "https://x.com/berryxia/status/2133971134274269374",
+   "author": "berryxia"
+  },
+  {
+   "cat": "开源项目",
+   "title": "开源项目：Anthropic 开源编程语言 Rattle，正确性证明到机器码",
+   "body": "Rattle 写法类似 Rust，目标是把代码正确性一路证明到机器码，目前为研究预览版、不建议生产使用。配合今天严格 Schema 把幻觉挪到业务层的讨论，可靠性正在从提示词技巧下沉到语言与验证层。",
+   "url": "https://x.com/dotey/status/2133981150892728435",
+   "author": "dotey"
+  },
+  {
+   "cat": "数据分析",
+   "title": "数据分析：Claude 封号潮有规律，87% 因违反使用政策",
+   "body": "基于数百个被封账号的统计：封号集中在 12 月 10 日、16 日、18 日的特定小时，Pro 与 Max 几率相近，违反使用政策占 87%、地区占 12%，平均浪费 74% 订阅时间。低价持有 Claude 的真实成本要把封号概率算进去。",
+   "url": "https://x.com/wquguru/status/2133949561412686044",
+   "author": "wquguru"
+  },
+  {
+   "cat": "数据分析",
+   "title": "数据分析：QVAC Grid 同硬件跑 DeepSeek V4.1 Flash 达 509 tok/s",
+   "body": "同样 8 张 B300 单用户基准：QVAC Grid 509 tokens/sec，vLLM 270、SGLang 195，接近两倍差距。推理引擎的优化空间仍被低估，本地与自托管部署的选型结论可能被改写。",
+   "url": "https://x.com/alex_prompter/status/2133950777311764723",
+   "author": "alex_prompter"
+  }
+ ],
+ "items": [
+  {
+   "stars": 3,
+   "cat": "深度洞察",
+   "summary": "严格 Schema 并未消除幻觉，只是把错误从解析层移到业务层：JSON 合法、校验全过，编造的 5% 仍可顺管线进入合同系统，排查成本成倍上升。",
+   "quote": "“严格 Schema 没有消灭幻觉，只是把它从看得见的地方，挪到了看不见的地方。”",
+   "reason": "一针见血指出结构化输出的盲区，做 Agent 落地必读。",
+   "url": "https://x.com/KakaluoteW45042/status/2134030602173378828",
+   "author": "KakaluoteW45042",
+   "images": []
+  },
+  {
+   "stars": 3,
+   "cat": "硬核工具",
+   "summary": "LangChain 的 raven-1 已上 Vercel AI Gateway，12 月 31 日前免费；用 AI SDK 构建 Agent 时一次调用即可评估整条轨迹，最高 5M tokens，无需先截断或摘要。",
+   "quote": "“it's one call to evaluate a whole agent trajectory, up to 5M tokens, without truncating or summarizing first”",
+   "reason": "专为 Agent 轨迹评估的新模型类别，参数与免费期限都具体可落地。",
+   "url": "https://x.com/LangChain/status/2133999294793306589",
+   "author": "LangChain",
+   "images": []
+  },
+  {
+   "stars": 3,
+   "cat": "开源项目",
+   "summary": "Anthropic在GitHub开源编程语言Rattle，写法类似Rust，目标是把代码正确性一路证明到机器码；目前为研究预览版，不建议生产使用。",
+   "quote": "“代码的正确性一路证明到机器码，研究预览版不建议生产使用”",
+   "reason": "直击AI写代码删测试、塞假返回值等糊弄问题，形式化验证路线极具想象力。",
+   "url": "https://x.com/dotey/status/2133981150892728435",
+   "author": "dotey",
+   "images": []
+  },
+  {
+   "stars": 3,
+   "cat": "硬核工具",
+   "summary": "Capy发布Capy Swarms多智能体编码框架，宣称共享状态比以往快400倍，目标是让智能体群审计数百个开源仓库并证明1000个带可用利用代码的真实漏洞。",
+   "quote": "“we rebuilt the coding harness for true multiplayer agent swarms”",
+   "reason": "从单agent到真多人协作harness，是编码智能体架构的一次具体尝试。",
+   "url": "https://x.com/capydotai/status/2133972355907309693",
+   "author": "capydotai",
+   "images": [
+    {
+     "src": "https://pbs.twimg.com/amplify_video_thumb/2133955655736365056/img/Q_oGkjSflZhq5cym.jpg",
+     "thumb": "https://pbs.twimg.com/amplify_video_thumb/2133955655736365056/img/Q_oGkjSflZhq5cym.jpg",
+     "alt": "capydotai 推文配图（1/1）"
+    }
+   ]
+  },
+  {
+   "stars": 3,
+   "cat": "数据分析",
+   "summary": "Gemini Helium单任务中位成本压到$1.25、耗时砍掉43%，标价与Hydrogen同为$1.50/M输入、$7.50/M输出，省钱靠砍废话和乱改而非降标价。",
+   "quote": "“单任务中位成本压到 $1.25，还把耗时砍掉了 43%”",
+   "reason": "有中位成本与耗时两个硬数字，是判断Helium性价比最实的一条。",
+   "url": "https://x.com/berryxia/status/2133971134274269374",
+   "author": "berryxia",
+   "images": [
+    {
+     "src": "https://pbs.twimg.com/amplify_video_thumb/2133964432019431425/img/pLRKv9iDQeT0bp0M.jpg",
+     "thumb": "https://pbs.twimg.com/amplify_video_thumb/2133964432019431425/img/pLRKv9iDQeT0bp0M.jpg",
+     "alt": "berryxia 推文配图（1/2）"
+    },
+    {
+     "src": "https://pbs.twimg.com/profile_images/2057682346074058752/zTpu89C1_normal.jpg",
+     "thumb": "https://pbs.twimg.com/profile_images/2057682346074058752/zTpu89C1_normal.jpg",
+     "alt": "berryxia 推文配图（2/2）"
+    }
+   ]
+  },
+  {
+   "stars": 3,
+   "cat": "重大动态",
+   "summary": "OpenAI 发布 GPT-Live-1.2，可同时听、说、看，支持实时视频、屏幕共享，推理与指令遵循增强，并新增 15 种 ChatGPT 声音。",
+   "quote": "“A voice model that can listen, speak, and see—all at the same time. GPT-Live-1.2”",
+   "reason": "全双工多模态交互是具身智能和实时 Agent 的关键一步，必读。",
+   "url": "https://x.com/OpenAI/status/2133960979360985268",
+   "author": "OpenAI",
+   "images": []
+  },
+  {
+   "stars": 3,
+   "cat": "数据分析",
+   "summary": "QVAC Grid 在同样 8 张 B300 上跑 DeepSeek V4.1 Flash 达 509 tokens/sec，SGLang 为 195、vLLM 为 270，单用户基准。",
+   "quote": "“QVAC Grid just ran DeepSeek V4.1 Flash at 509 tokens/sec where SGLang managed 195 and vLLM 270.”",
+   "reason": "同硬件同模型的推理栈对比数据罕见且差距显著，必读。",
+   "url": "https://x.com/alex_prompter/status/2133950777311764723",
+   "author": "alex_prompter",
+   "images": [
+    {
+     "src": "https://pbs.twimg.com/amplify_video_thumb/2133925460379860992/img/JO1Vl99YfRS8v_zl.jpg",
+     "thumb": "https://pbs.twimg.com/amplify_video_thumb/2133925460379860992/img/JO1Vl99YfRS8v_zl.jpg",
+     "alt": "alex_prompter 推文配图（1/1）"
+    }
+   ]
+  },
+  {
+   "stars": 3,
+   "cat": "数据分析",
+   "summary": "基于数百个被封账号统计，Claude 封号集中在 12.10、12.16、12.18 特定小时，Pro 与 Max 几率相近，违反使用政策占 87%、地区占 12%，平均浪费 74% 订阅时间。",
+   "quote": "“集中在12.10、12.16和12.18（今天），而且都是集中在特定小时区间”",
+   "reason": "用数据还原封号潮规律，对订阅用户风险判断价值很高，必读。",
+   "url": "https://x.com/wquguru/status/2133949561412686044",
+   "author": "wquguru",
+   "images": [
+    {
+     "src": "https://pbs.twimg.com/media/HZ1Op6gbQAAQG_6?format=jpg&name=small",
+     "thumb": "https://pbs.twimg.com/media/HZ1Op6gbQAAQG_6?format=jpg&name=small",
+     "alt": "wquguru 推文配图（1/2）"
+    },
+    {
+     "src": "https://pbs.twimg.com/media/HZ1BWuSbgAAL4-H?format=jpg&name=240x240",
+     "thumb": "https://pbs.twimg.com/media/HZ1BWuSbgAAL4-H?format=jpg&name=240x240",
+     "alt": "wquguru 推文配图（2/2）"
+    }
+   ]
+  },
+  {
+   "stars": 3,
+   "cat": "硬核工具",
+   "summary": "一套开源 Agent 工作台组合：Orca 单窗口统管 Codex/Antigravity/Claude Code 与多 Git worktree，Magpie 多 Codex 账号额度池自动切换，Ego Lite 后台带登录态查资料，Cua Driver 虚拟光标后台操作本地软件。",
+   "quote": "“Orca：一个窗口统管 Codex、Antigravity、Claude Code 和多个 Git worktree”",
+   "reason": "四个工具分别解决多 Agent 编排、额度、浏览与桌面操作痛点，可直接照单组装。",
+   "url": "https://x.com/Suercha007/status/2133942761422512286",
+   "author": "Suercha007",
+   "images": []
+  },
+  {
+   "stars": 3,
+   "cat": "数据分析",
+   "summary": "开发者统计自己两个月 ~/ .claude/projects 本地日志：4249 个会话、18.3 万次回复中，97.6% Token 花在每轮重读历史对话，模型新写内容仅占 0.36%，解释了 Claude Code 越聊越慢、额度见底。",
+   "quote": "“97․6% 的 Token 全花在每次回车后从头重读历史对话，模型真正新写出来的内容只占 0․36%”",
+   "reason": "用真实日志量化上下文重读成本，直接指导会话拆分与省额度策略。",
+   "url": "https://x.com/mylifcc/status/2133936321316208721",
+   "author": "mylifcc",
+   "images": [
+    {
+     "src": "https://pbs.twimg.com/media/HZzoJMObEAEw8do?format=png&name=small",
+     "thumb": "https://pbs.twimg.com/media/HZzoJMObEAEw8do?format=png&name=small",
+     "alt": "mylifcc 推文配图（1/1）"
+    }
+   ]
+  },
+  {
+   "stars": 3,
+   "cat": "数据分析",
+   "summary": "A²-JEPA 在相同骨干、规划器和数据预算下，把偏移目标成功率从 23.9% 提升到 71.9%，针对 JEPA 状态塌陷与动作到状态无因果两大问题，论文已上 arXiv。",
+   "quote": "“A²-JEPA raises shifted-goal success from 23.9% to 71.9%”",
+   "reason": "有对照数据和明确问题定义的 JEPA 进展，世界模型方向必读。",
+   "url": "https://x.com/cuisen6/status/2133863623277658236",
+   "author": "cuisen6",
+   "images": [
+    {
+     "src": "https://pbs.twimg.com/amplify_video_thumb/2133861667440349184/img/xeQfOCYYBTtBkhkG.jpg",
+     "thumb": "https://pbs.twimg.com/amplify_video_thumb/2133861667440349184/img/xeQfOCYYBTtBkhkG.jpg",
+     "alt": "cuisen6 推文配图（1/1）"
+    }
+   ]
+  },
+  {
+   "stars": 3,
+   "cat": "深度洞察",
+   "summary": "逆向推测 GPT-6.3 Astra 视频压缩算法：相邻两帧贪心配对，第一帧完整保留，第二帧按 32×32 分块算 SSIM，丢弃相似度高于 0.95 的块，并强制保留左上角和右下角。",
+   "quote": "“第二帧以 32 × 32 为单位计算 SSIM，丢弃相似度高于 0.95 的图像块”",
+   "reason": "给出了可验证的 token 预测方法，是少见的模型内部机制逆向。",
+   "url": "https://x.com/purshow04/status/2133775729540342175",
+   "author": "purshow04",
+   "images": [
+    {
+     "src": "https://pbs.twimg.com/amplify_video_thumb/2133628485373730816/img/XzsMTRvqIBcLpL41.jpg",
+     "thumb": "https://pbs.twimg.com/amplify_video_thumb/2133628485373730816/img/XzsMTRvqIBcLpL41.jpg",
+     "alt": "purshow04 推文配图（1/1）"
+    }
+   ]
+  },
+  {
+   "stars": 2,
+   "cat": "行业动态",
+   "summary": "T-800 被称为首个量产人形机器人完成三连后空翻和三连前空翻，展示人形机器人运动能力的最新进展。",
+   "quote": "“the T-800 is the first mass produced humanoid to complete a tripple back and tripple front flip”",
+   "reason": "量产人形完成高难度连续空翻，是具身智能运动控制的标志性演示。",
+   "url": "https://x.com/LinusEkenstam/status/2134030403157569730",
+   "author": "LinusEkenstam",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "数据分析",
+   "summary": "海信 VIDAA 电视即使关闭个性化广告，后台仍每 2.7 秒向以色列广告商 Nexxen 回传观看内容，连 HDMI 2 接 PS5 或外接盒子投屏也不例外；涉事为 55 寸 55U65QEVS。",
+   "quote": "“后台依然每隔 2.7 秒往以色列广告技术商 Nexxen 回传你正在看什么”",
+   "reason": "有具体回传频率、型号与芯片信息，智能电视隐私风险值得警惕。",
+   "url": "https://x.com/mylifcc/status/2134023898676994257",
+   "author": "mylifcc",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "硬核工具",
+   "summary": "Gemini Helium 被推荐用于翻译，便宜、速度快、质量好；配合 Antigravity + Open Artifacts，把 URL 给它即可翻译，并附两个效果链接。",
+   "quote": "“Gemini Helium 用来做翻译相当不错，便宜速度快质量好。”",
+   "reason": "给出可直接照抄的翻译工作流和效果样例。",
+   "url": "https://x.com/dotey/status/2134018767328100826",
+   "author": "dotey",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "教程经验",
+   "summary": "Agent worker 扩缩容应看队列深度而非 CPU：worker 多数时间在等模型回复、CPU 近零，跑五分钟长任务与闲置在 CPU 监控下无区别，易误判收走。",
+   "quote": "“按队列深度伸缩这把尺子，放到跑 Agent 的 worker 上，比 CPU 合适得多。”",
+   "reason": "直击 Agent 基础设施扩缩容的信号选择问题，有具体场景。",
+   "url": "https://x.com/KakaluoteW45042/status/2134011843542917368",
+   "author": "KakaluoteW45042",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "开源项目",
+   "summary": "Jim Fan 介绍 SuperSonic：单一的人形机器人基础模型，开箱即用、零样本在真实环境工作，并宣布将全部开源。",
+   "quote": "“Meet SuperSonic, a single humanoid foundation model that simply works out of the box, zero-shot, in the wild.”",
+   "reason": "人形基础模型加全开源承诺，对具身智能开发者价值高。",
+   "url": "https://x.com/DrJimFan/status/2134010475092566277",
+   "author": "DrJimFan",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "重大动态",
+   "summary": "ChatGPT 实时视频和音频正向所有付费计划推出，同时语音与智能质量大幅升级。",
+   "quote": "“Live video and audio rolling out to ChatGPT across all paid plans.”",
+   "reason": "实时多模态覆盖全部付费档，是 ChatGPT 交互形态的重要变化。",
+   "url": "https://x.com/thsottiaux/status/2134009075126161575",
+   "author": "thsottiaux",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "重大动态",
+   "summary": "Seedance 2.6 已在 Dreamina 上线，复杂打斗编排相比 2.5 大幅改善，动作之间能自然衔接流畅过渡。",
+   "quote": "“Seedance 2.6 just dropped on Dreamina, and the improvement over 2.5 is pretty wild.”",
+   "reason": "视频模型攻克复杂动作编排这一长期短板，附实测演示。",
+   "url": "https://x.com/alex_prompter/status/2134008888219586784",
+   "author": "alex_prompter",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "优质资源",
+   "summary": "OpenAI 发布如何构建智能 UI 的文章：生成式 UI 在智能、速度、成本同时达标后才变得可行，并称其实现为 SOTA。",
+   "quote": "“it wasn't until the intelligence, speed and cost all came into alignment to make it viable”",
+   "reason": "官方复盘生成式 UI 落地条件，做产品界面的人值得读原文。",
+   "url": "https://x.com/TheRealAdamG/status/2134002970367000783",
+   "author": "TheRealAdamG",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "教程经验",
+   "summary": "有人把 3 个自定义 Claude skills 接入 Higgsfield，做出 Seedance 2.6 短剧流水线；作者拆解了其项目简报，称可照抄技巧并下载 skills。",
+   "quote": "“He wired 3 custom Claude skills into Higgsfield.”",
+   "reason": "展示 Claude skills 与视频生成工具组合的完整流水线打法。",
+   "url": "https://x.com/adilinthewild/status/2133998934091833404",
+   "author": "adilinthewild",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "硬核工具",
+   "summary": "LiteLLM Enterprise 现可在 OpenCode 中使用：开发者用公司 SSO（如 Okta）登录，LiteLLM 自动映射其用户资料与团队，并提供模型限额等信息。",
+   "quote": "“Developers sign in to @opencode with company SSO (like Okta), and LiteLLM automatically maps them to their user profile and team.”",
+   "reason": "企业级编码 Agent 的 SSO 与团队映射落地，对平台团队实用。",
+   "url": "https://x.com/LiteLLM/status/2133998718181659131",
+   "author": "LiteLLM",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "教程经验",
+   "summary": "一套用 AI 学技能快 10 倍的 6 步法：别把 AI 当搜索框，而是做成会提问、测试、纠错的 AI 导师，并称有真实研究支撑。",
+   "quote": "“These 6 STEPS will give you an actual AI tutor that asks you questions, tests you and corrects you”",
+   "reason": "有明确步骤框架且附研究引用，可直接套用到自学。",
+   "url": "https://x.com/free_ai_guides/status/2133996504985842154",
+   "author": "free_ai_guides",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "预测 Skydive 类界面控制技术不会在 Premiere Pro、DaVinci 等创意工作流中大用：Premiere 的操作都可映射为代码，模型直接改代码远比操控为人设计的界面高效。",
+   "quote": "“Everything you do in Premiere can be mapped to code. It's far more efficient for the model to edit the code directly.”",
+   "reason": "对 computer use 与代码直改两条路线的取舍判断清晰。",
+   "url": "https://x.com/rileybrown/status/2133994130531627441",
+   "author": "rileybrown",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "教程经验",
+   "summary": "用 Astra 6.3 给高细节角色和怪物做绑定：结合 Tripo3D 与 Blender 的自建系统，可逐部件动画，连蜘蛛女王的 8 条腿都能单独动，两个 Boss 均在 three.js 的 HTML5 canvas 中运行。",
+   "quote": "“I can animate each part separately, down to the Spider Queen's 8 legs. Both bosses run in three.js on an HTML5 canvas.”",
+   "reason": "3D 生成加绑定的完整工具链实例，有具体技术组合。",
+   "url": "https://x.com/MengTo/status/2133991809546346559",
+   "author": "MengTo",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "硬核工具",
+   "summary": "LangChain 发布 tool search 中间件：Agent 工具多到超出上下文窗口管理能力时，让 Agent 按任务自行查找所需工具，且兼容任意模型。",
+   "quote": "“tool search lets your agent find the tools it needs for each task. we just released it as middleware that works with any model”",
+   "reason": "解决持久 Agent 工具膨胀的通用中间件，附官方文档链接。",
+   "url": "https://x.com/sydneyrunkle/status/2133988556414861794",
+   "author": "sydneyrunkle",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "数据分析",
+   "summary": "LongCat-2.6-Flash-Preview后端Agentic Coding实测翻车：每模型50次优化机会，它优化11次始终编译不通过，最后调用finish()主动退出。",
+   "quote": "“它优化了11次，始终编译不通过，然后自己不玩了”",
+   "reason": "真实任务暴露模型放弃行为，比跑分更能判断可用性。",
+   "url": "https://x.com/karminski3/status/2133987881354162569",
+   "author": "karminski3",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "硬核工具",
+   "summary": "AllinOne阅读软件Sip升级预告：新增新手引导与每日AI资讯播报，接入Reddit/TED/B站订阅和本地音视频转写，强化英语语法分析与单词收藏，并支持按阅读行为推荐、X书签同步和MCP。",
+   "quote": "“增加 Reddit /Ted/B站 订阅，支持本地音视频转写”",
+   "reason": "一站式阅读工具的功能路线图清晰，适合关注信息聚合产品的人。",
+   "url": "https://x.com/vista8/status/2133985613951254932",
+   "author": "vista8",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "重大动态",
+   "summary": "Mistral发布Mistral 5 Flash与Mistral 5 Nano预览版开放权重，昵称NemoChonks，两款均与Nvidia在Nemotron Coalition框架下共同预训练。",
+   "quote": "“Mistral just released preview open weights for two new models”",
+   "reason": "开放权重阵营再添两款与Nvidia共训的模型，值得跟踪后续权重与评测。",
+   "url": "https://x.com/mark_k/status/2133985356970119216",
+   "author": "mark_k",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "硬核工具",
+   "summary": "Gemini Helium结合Eigent的演示：输入3D机械臂参考视频与URDF+post文件，输出用Three.js渲染的电影级3D机器人工厂动画。",
+   "quote": "“reference video and URDF + post files of your 3D robot arm in”",
+   "reason": "展示多模态模型把机器人描述直接转成可视化动画的落地形态。",
+   "url": "https://x.com/guohao_li/status/2133980839247552527",
+   "author": "guohao_li",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "复盘提示词成本数据：多确认一次多烧23%，每次都特别谨慎多烧11%，但准确率没有上涨；作者指出订阅制下写提示词的人不为多花的token买单。",
+   "quote": "“再确认一次多烧 23%，每次都特别谨慎多烧 11%，结果一点没变好”",
+   "reason": "用具体百分比戳破务必谨慎式提示词的成本幻觉。",
+   "url": "https://x.com/KakaluoteW45042/status/2133976439666135214",
+   "author": "KakaluoteW45042",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "数据分析",
+   "summary": "Gemini 4 Helium落在智能与单任务成本图的绿色象限，单token约比Astra便宜5倍，但仍不在Pareto前沿，作者认为Google下一步要解决token效率。",
+   "quote": "“it’s not on the Pareto frontier despite being ~5x cheaper per token than Astra”",
+   "reason": "不只看标价、还看效率前沿，是评估便宜模型是否真便宜的好视角。",
+   "url": "https://x.com/Hesamation/status/2133976368555888964",
+   "author": "Hesamation",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "重大动态",
+   "summary": "Google于12月18日发布Gemini Helium接替一个多月前的Gemini 4 Hydrogen，定位便宜、快、适合大批量调用，API价格不变、分数更高、Token更省，Gemini App免费用户也能用。",
+   "quote": "“API 价格不变、分数更高、Token 更省，Gemini App 免费用户也能用到”",
+   "reason": "一句话说清换代逻辑与免费可用范围，是选型的基础信息。",
+   "url": "https://x.com/dotey/status/2133971856021434780",
+   "author": "dotey",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "解读美国两党众议员12月9日提交的TRACE Act：若落地，ollama pull或从Hugging Face下载Qwen量化文件这类免登录习惯可能改变，并澄清管所有大模型、下载要交护照等流行说法。",
+   "quote": "“如果美国两党众议员 12 月 9 日刚提交的 TRACE Act 落地，这个习惯可能要变了”",
+   "reason": "把法案文本与开发者日常下载习惯对照，纠偏社区传言。",
+   "url": "https://x.com/grapeot/status/2133971806776361215",
+   "author": "grapeot",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "硬核工具",
+   "summary": "设计与代码自动对账工具：agent照设计开PR或推默认分支后，本机hub把会话挂回该设计，PR合并即自动标已交付；反向也可在⌘K粘贴PR关联。",
+   "quote": "“PR 一合并，设计自动标成「已交付」”",
+   "reason": "解决设计稿堆积、不知哪份真进了代码的真实协作痛点。",
+   "url": "https://x.com/__oQuery/status/2133971796739469457",
+   "author": "__oQuery",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "重大动态",
+   "summary": "OpenAI发布能同时听、说、看的GPT-Live-1.2，上线ChatGPT与API：纯语音$0.05/分钟，加实时视频$0.07/分钟，全双工架构从音频扩到实时视频。",
+   "quote": "“$0.05 一分钟纯语音，加上实时视频也只要 $0.07 一分钟”",
+   "reason": "价格与架构变化都具体，实时音视频Agent的成本账可直接算。",
+   "url": "https://x.com/berryxia/status/2133968565556642291",
+   "author": "berryxia",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "圣诞需求小产品复盘：决定做产品时先想清分发，甚至先设计广告素材再反推产品形态，输入框里你的妻子叫什么名字这句话本身就是广告与体验的一部分。",
+   "quote": "“甚至先设计广告素材，再反推产品形态”",
+   "reason": "先分发后产品的逆向思路，对独立开发者有直接借鉴。",
+   "url": "https://x.com/willlhhh/status/2133968287902130280",
+   "author": "willlhhh",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "行业动态",
+   "summary": "Sharpa把仿真与真机同框演示：Skydive配合自研底层控制器，让灵巧手把横在桌上的螺栓立起来，回应此前只有仿真的质疑。",
+   "quote": "“左边是仿真，右边是真机”",
+   "reason": "真机对照演示是具身智能从视频走向可信的关键一步。",
+   "url": "https://x.com/10xmylife/status/2133966365367394667",
+   "author": "10xmylife",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "数据分析",
+   "summary": "Codex Plus 周额度约 110 美元、月额度约 450 美元，每周可用 Astra 约 1.5 亿，未见 3 倍用量。",
+   "quote": "“Codex Plus的周额度大概是110刀左右，月额度为450刀”",
+   "reason": "给出了可核对的额度换算，帮助判断订阅性价比。",
+   "url": "https://x.com/mylifcc/status/2133964004020437194",
+   "author": "mylifcc",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "数据分析",
+   "summary": "Gemini Helium 实测平均速度 327 tok/s，作者认为体验优于 DeepSeek-4.1-Flash-1214。",
+   "quote": "“感觉比DeepSeeK-4.1-Fash-1214 要好，速度也快的一批，平均速度： 327 tok/s”",
+   "reason": "有具体速度数据，可与 Helium 的定价和定位对照评估。",
+   "url": "https://x.com/lanshu/status/2133961693109813708",
+   "author": "lanshu",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "硬核工具",
+   "summary": "剪映发布 MCP，可在时间线用 I/O 选区直接调用片段做音频生成等操作，作者已据此做了按画面生成音效的工具。",
+   "quote": "“剪映发布了 MCP ，这下可操作的点就多了。”",
+   "reason": "把剪辑选区变成可编程接口，对漫剧和视频工作流很实用。",
+   "url": "https://x.com/binghe/status/2133961283884171632",
+   "author": "binghe",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "开源项目",
+   "summary": "Google 开源 GNM Prediction 视频重建套件，单目视频可生成带眼球、牙齿和舌头的 3D 头部网格，采用 Apache 2.0 协议且权重可商用。",
+   "quote": "“单目视频直接出带眼球、牙齿和舌头的 3D 头部网格，而且直接给的 Apache 2.0 协议”",
+   "reason": "对 VFX、面捕和独立游戏是可直接落地的开源能力。",
+   "url": "https://x.com/sundyme/status/2133960302207344654",
+   "author": "sundyme",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "Benchmark 越流行越容易变成 pay to play 的 Gartner 式榜单，应先弄清谁运营、出资、获利以及卖什么数据或服务。",
+   "quote": "“The more popular a benchmark is, the more incentives encourage “pay to play””",
+   "reason": "提醒读者审视跑分背后的利益结构，而非只看排名。",
+   "url": "https://x.com/HamelHusain/status/2133959209595359443",
+   "author": "HamelHusain",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "行业动态",
+   "summary": "《科学》杂志评选 2026 年度突破为 AI 对数学的变革，作者预判 AI 对生物的变革可能是明年年度突破。",
+   "quote": "“《科学》杂志评选的2026年度突破是AI对数学的变革”",
+   "reason": "权威期刊的年度定调，反映 AI 科研影响力的风向。",
+   "url": "https://x.com/Gorden_Sun/status/2133957316743750102",
+   "author": "Gorden_Sun",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "数据分析",
+   "summary": "MIT 研究中 83% 用 ChatGPT 写作的人无法引用刚写文章的一行，哈佛则发现换种用法可使学习量翻倍，作者汇总 6 项研究成文。",
+   "quote": "“83% couldn't quote a line of the essay they'd just written.”",
+   "reason": "同一工具因用法不同效果迥异，有研究数据支撑。",
+   "url": "https://x.com/alex_prompter/status/2133955564606755260",
+   "author": "alex_prompter",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "开源项目",
+   "summary": "Freefall 是 OpenAI 付费 Skydive 的免费开源替代，面向 Apple silicon Mac 提供语音驱动屏幕控制，采用 MIT 协议，约 19.8k stars。",
+   "quote": "“Freefall is a free open-source alternative to OpenAI's paid Skydive tool for Mac.”",
+   "reason": "无需 Pro 订阅即可体验语音操控屏幕，值得一试。",
+   "url": "https://x.com/free_ai_guides/status/2133955544901902531",
+   "author": "free_ai_guides",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "重大动态",
+   "summary": "Seedance 2.6 上线 OpenDesign，宣称 30 秒、4K、原生音频、50 个参考素材，价格低至 0.0253 美元/秒。",
+   "quote": "“· 30s, 4K, native audio · 50 refs: images, video, audio”",
+   "reason": "规格与价格具体，便于评估视频生成成本。",
+   "url": "https://x.com/OpenDesignHQ/status/2133953681183965651",
+   "author": "OpenDesignHQ",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "DeepSeek 解释 V4.1 Flash 1214 跑分用 Claude Code 而非自家 Harness：分数无本质区别，意在展示模型跨 Harness 的泛化能力。",
+   "quote": "“其实分数没啥本质区别（可以自己测下）。但我们想要展示出模型在不同 Harness 上优异的泛化表现”",
+   "reason": "官方说明有助于理解模型与 Harness 解耦的评测逻辑。",
+   "url": "https://x.com/tianyi/status/2133951673626144982",
+   "author": "tianyi",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "Agent 盯 CI 与人不同：日志无新输出时它默认一切正常，脚本崩溃、进程挂死或跑完未打印成功都可能被误判正常。",
+   "quote": "“只要日志不吐新东西，Agent 眼里的世界就是一切正常。”",
+   "reason": "点出 Agent 监控长任务的盲区，对自动化设计有直接启发。",
+   "url": "https://x.com/KakaluoteW45042/status/2133949757668417727",
+   "author": "KakaluoteW45042",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "硬核工具",
+   "summary": "MeshyAI 为 DeepSeek Harness 做了插件，可在 Harness 内用文字或图片生成 3D 模型并贴纹理，把前沿 LLM 与 3D 建模打通。",
+   "quote": "“generate 3D models from text or images and apply textures—all within @DeepSeekHarness”",
+   "reason": "LLM 工作台内直接产出 3D 资产，是可落地的跨模态工具形态。",
+   "url": "https://x.com/tianyi/status/2133948867569987930",
+   "author": "tianyi",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "数据分析",
+   "summary": "2026 中国游戏产业报告：国内市场实际销售收入 3714.19 亿元，同比增长 5.88%，用户规模达 6.87 亿。",
+   "quote": "“actual sales revenue of the domestic game market reached 371.419 billion yuan, up 5.88%”",
+   "reason": "官方年度数据，给游戏与 AI 内容赛道提供规模锚点。",
+   "url": "https://x.com/Alex_perception/status/2133944124168401140",
+   "author": "Alex_perception",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "行业动态",
+   "summary": "多名用户在 GitHub 反映，OpenAI Dots 自昨日起无法再启动 GPT-6.3 Astra 子代理，尽管模型仍在列表中，疑似封堵此前“无限 Astra”玩法。",
+   "quote": "“their Dots can no longer launch GPT-6.3 Astra subagents, even though the model is still listed”",
+   "reason": "涉及旗舰模型可用性变化，依赖该路径的用户需尽快确认。",
+   "url": "https://x.com/mark_k/status/2133943452056408199",
+   "author": "mark_k",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "数据分析",
+   "summary": "本地模型实测：Qwen4-35B-A3B（2 卡 V100，1CatRT v2.0.0）对 Mistral 5 Nano 95B-A7B（4 卡，Strata），均开原生 1M 上下文；常规编码/修 Bug/审查质量打平，但 Qwen 效率与卡效高一个量级，结论完胜。",
+   "quote": "“常规写代码、修 Bug、代码审查和文档问答，两款模型质量基本打平”",
+   "reason": "有硬件、框架与上下文配置的同场对比，对本地部署选型极具参考。",
+   "url": "https://x.com/guansi/status/2133939388208054333",
+   "author": "guansi",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "开源项目",
+   "summary": "Mole for Mac 到 v1.25、32 个版本：24.2 万行 Swift 生产代码配 22.9 万行测试代码、8546 个测试，测试/生产比 94%，作者以此对抗 AI 快速写代码的代码腐化。",
+   "quote": "“242K lines of Swift, 229K lines of test code, and 8,546 tests, a 94% test-to-production ratio”",
+   "reason": "AI 编程时代如何用高密度测试兜底，有具体数字可对照。",
+   "url": "https://x.com/HiTw93/status/2133935967753097295",
+   "author": "HiTw93",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "按客户通话提及频率排序的 10 个 AI Agent 安全风险：第一是患者/客户数据进入模型，医疗买家要求 BAA 与自有云部署，部分甚至不让模型看 PHI。",
+   "quote": "“Patient or client data ending up in a model. Healthcare buyers want a BAA”",
+   "reason": "来自销售一线的风险排序，比泛泛的安全清单更贴近落地门槛。",
+   "url": "https://x.com/mardehaym/status/2133929034329600219",
+   "author": "mardehaym",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "教程经验",
+   "summary": "在 Claude Code/Grok Bot 里再建 Agent 前先建 swipe vault：用一个 Agent 可经 CLI/MCP 读取的文件夹或 Obsidian 库，每天 5 分钟存入好素材，避免 AI 从零生成导致千篇一律。",
+   "quote": "“AI sounds and looks generic because you ask it to create from nothing”",
+   "reason": "低成本的素材库方法，直接提升 Agent 输出的独特性。",
+   "url": "https://x.com/EXM7777/status/2133926264247607718",
+   "author": "EXM7777",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "开源项目",
+   "summary": "「万物入画」Skill 开源：作者爆肝两晚、测试 7 个视频模型、生图加视频烧 25379 积分，把中国传统工艺微距动画做成开箱即用的 Skill。",
+   "quote": "“测试了 7 个视频模型，生图加视频烧掉了 25,379 积分”",
+   "reason": "有真实成本与多模型测试的视频 Skill，可复用到传统工艺类内容生产。",
+   "url": "https://x.com/berryxia/status/2133922674095304709",
+   "author": "berryxia",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "数据分析",
+   "summary": "MiniMax 发布 53 页 MiniMax Code 技术报告并做 24 分钟解读：同一 M4 checkpoint 在 8 个 coding harness、230 个任务上，头部 harness 得分差距仅约 1.3 分，但单任务 token 成本差异明显。",
+   "quote": "“the top harnesses scored within ~1.3 points of each other, yet per-task token cost”",
+   "reason": "同模型跨 harness 对比说明选型关键在成本而非分数，结论可迁移。",
+   "url": "https://x.com/Ronny_MiniMax/status/2133921765659468149",
+   "author": "Ronny_MiniMax",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "开源项目",
+   "summary": "开源 WordCraft 由 ArtCraft 团队用纯 Rust 从零编写，目标做免费轻快的 Word 替代品：保留功能区、样式库、表格、修订、参考文献与邮件合并，直接读写 .docx，原生支持 macOS/Windows/Linux。",
+   "quote": "“用纯 Rust 从零编写的文字处理软件，目标就是做一个免费、轻快、完全开源的 Word 替代品”",
+   "reason": "Rust 重写办公套件且兼容 docx，是值得跟踪的开源大工程。",
+   "url": "https://x.com/fishjar/status/2133916320559460562",
+   "author": "fishjar",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "优质资源",
+   "summary": "6 个免费开源 3D 扫描工具清单：Spirula Studio 把房间/物体视频变成可漫游 3D 场景，RTAB-Map 用 iPhone Pro 实时扫描整屋，Meshroom 用普通照片建模等。",
+   "quote": "“6 FREE open source 3D scanning tools that feel illegal to own”",
+   "reason": "按场景列明的免费 3D 扫描工具集，空间计算与建模可直接取用。",
+   "url": "https://x.com/alex_verem/status/2133909910815650105",
+   "author": "alex_verem",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "开源项目",
+   "summary": "whatfour 发布：用四个好记单词场景表示位置，免费非商用、单文件离线解码、开源规范（基于 Plus Codes、geo: URI 与 GeoJSON），每张卡片带标准 geo: 二维码与 GPS 坐标，无账号。",
+   "quote": "“memorable four word scenes for locations”",
+   "reason": "What3Words 式定位的开源替代，规范与离线解码都已给出。",
+   "url": "https://x.com/bentossell/status/2133885048851993068",
+   "author": "bentossell",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "开源项目",
+   "summary": "开源双臂家用机器人 XLeRobot 约 660 美元可自建（对比 1X NEO 的 20000 美元）：把两条 SO-101 机械臂与摄像头头装到 IKEA 小车上，接笔记本即可运行。",
+   "quote": "“you can build for about $660, on top of an IKEA cart”",
+   "reason": "价格差 30 倍的开源具身方案，降低家用机器人实验门槛。",
+   "url": "https://x.com/alex_verem/status/2133879706038751556",
+   "author": "alex_verem",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "重大动态",
+   "summary": "Claude 现在能把一句自然语言请求变成 iPhone/iPad/Android 主屏幕小组件，App 关闭时也能每 15–60 分钟自动更新。",
+   "quote": "“Claude can now turn a plain request into a widget that sits on your iPhone”",
+   "reason": "把 AI 从聊天框延伸到常驻桌面，是很实用的产品形态变化。",
+   "url": "https://x.com/alex_prompter/status/2133876198115783023",
+   "author": "alex_prompter",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "优质资源",
+   "summary": "用 7 页图解讲清模型量化与显存估算，包括 bf16 加载每参数占 2 字节，帮助下载前判断本地机器能否装下模型。",
+   "quote": "“Why bf16 loading uses 2 bytes per parameter”",
+   "reason": "本地跑模型前最常见的坑就是显存估算，这份材料讲得通俗。",
+   "url": "https://x.com/alex_verem/status/2133863868279771335",
+   "author": "alex_verem",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "开源项目",
+   "summary": "nanochat 把完整 ChatGPT 流水线放进一个仓库，租 GPU 约 48 美元即可训出超过 GPT-2 的模型，而 GPT-2 在 2019 年训练成本约 43,000 美元。",
+   "quote": "“Train a model that beats GPT-2 for about $48 on a rented GPU server”",
+   "reason": "成本对比直观展示了训练效率进步，是动手学 LLM 的好项目。",
+   "url": "https://x.com/alex_prompter/status/2133838566396772439",
+   "author": "alex_prompter",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "优质资源",
+   "summary": "整理 8 个免费项目，教你从零构建 LLM，替代付费 AI 课程。",
+   "quote": "“These 8 free projects teach you to build an LLM from scratch”",
+   "reason": "免费且以项目驱动，适合想系统补 LLM 基础的人收藏。",
+   "url": "https://x.com/alex_prompter/status/2133838471827701935",
+   "author": "alex_prompter",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "教程经验",
+   "summary": "用 GPT 6.3 Astra 加代码做出可自由探索的海底古蜀文明，分享从海底环境、水下光影、Tripo H3.5 生成三维资产到 Three.js 的完整制作过程。",
+   "quote": "“这可能是我们今年做过最复杂的 Vibe Coding 项目”",
+   "reason": "复杂 Vibe Coding 项目的全流程拆解，对做 3D 交互很有参考价值。",
+   "url": "https://x.com/ring_hyacinth/status/2133825599965909496",
+   "author": "ring_hyacinth",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "教程经验",
+   "summary": "指出 600 行 CLAUDE.md 会被 Claude 忽略一半，20 分钟修复法是跑 /init 只保留代码里找不到的构建、测试和反复违反的规则，长操作手册移出。",
+   "quote": "“Run /init and keep only what Claude can't find in the code”",
+   "reason": "直击 CLAUDE.md 越写越不听话的常见问题，方法可立即照做。",
+   "url": "https://x.com/claudeskills101/status/2133819578656636975",
+   "author": "claudeskills101",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "教程经验",
+   "summary": "把 Anthropic 官方 Claude Code 最佳实践页交给运行 Claude Opus 5.5 的 Claude Code，用现成提示词审计代码库，输出 10 项按影响排序的配置改进。",
+   "quote": "“list 10 ranked setup changes”",
+   "reason": "用官方最佳实践自动审计自己仓库，落地成本低。",
+   "url": "https://x.com/alex_prompter/status/2133774278479007906",
+   "author": "alex_prompter",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "重大动态",
+   "summary": "ChatGPT 的 dot 现可连接 iPhone 应用，首批包括 Reminders、Home、Contacts 和 Alarms，可加购物清单、回家开灯、更新联系人或设闹钟。",
+   "quote": "“your dot and ChatGPT can connect to apps on your iPhone”",
+   "reason": "AI 硬件打通手机原生应用，是个人助理落地的关键一步。",
+   "url": "https://x.com/ChatGPT/status/2133750214498587071",
+   "author": "ChatGPT",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "开源项目",
+   "summary": "Grog3D 从稀疏视角做 3D 场景的完整接地生成，同时放出了 Hugging Face 论文页和可体验的 Space 应用。",
+   "quote": "“3D Grounded Generation of Complete Scenes from Sparse Views”",
+   "reason": "论文加在线 Demo 齐全，3D 生成方向可直接上手验证。",
+   "url": "https://x.com/_akhaliq/status/2133746372407071091",
+   "author": "_akhaliq",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "深度洞察",
+   "summary": "结合 PixVerse V7 技术报告提出 Code2Video 生成的视频最终可能是给视频模型看的：V7 已能仅用几个简单几何体控制动作和运镜，再加一张角色参考图生成。",
+   "quote": "“仅用几个简单的几何体控制动作和运镜，再提供一张角色参考图”",
+   "reason": "把代码生成视频与视频模型可控性联系起来，视角新颖。",
+   "url": "https://x.com/Xudong07452910/status/2133711338757140900",
+   "author": "Xudong07452910",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "优质资源",
+   "summary": "推荐 Hamel 的《Lies, Damned Lies, and AI Benchmarks》，用于提醒开发者不要过度依赖基准测试来选模型。",
+   "quote": "“warn about over-reliance on benchmarks for model selection”",
+   "reason": "选模型时基准刷分与真实效果常脱节，这篇是很好的纠偏材料。",
+   "url": "https://x.com/pamelafox/status/2133697633348886895",
+   "author": "pamelafox",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "重大动态",
+   "summary": "TypeScript 7.1 发布，带来 Import Attributes、Source Phase Imports、es2026 类型等，性能提升 25%、内存减少 25%。",
+   "quote": "“Perf: 25% faster, 25% less memory”",
+   "reason": "主流语言大版本更新且有明确性能数据，前端开发者应了解。",
+   "url": "https://x.com/robpalmer2/status/2133688211851382991",
+   "author": "robpalmer2",
+   "images": []
+  },
+  {
+   "stars": 2,
+   "cat": "重大动态",
+   "summary": "Kling 4.5 Reference-to-Video 在 Higgsfield 独家上线，最多加 6 个角色、道具、场景参考，价格低至每秒 0.0132 美元，主打 AI 动漫。",
+   "quote": "“Add up to 6 references: characters, props, a location”",
+   "reason": "多参考图加明确低价，对视频创作者是可直接用的新选项。",
+   "url": "https://x.com/higgsfield/status/2133676631747359210",
+   "author": "higgsfield",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "优质资源",
+   "summary": "Chen 论文 arXiv:2612.26987 专门讨论 SADL，并给出 Theorem 10 反例：四状态 SADL 前向目标加矩惩罚下，全局最优仍可丢弃任务相关信息。",
+   "quote": "“即使在一个四状态的 SADL 前向目标 + 矩惩罚下，全局最优仍然可以丢掉任务相关信息”",
+   "reason": "有具体定理反例，提醒自预测表征目标并非天然对齐下游任务。",
+   "url": "https://x.com/TaNGSoFT/status/2134031558432718992",
+   "author": "TaNGSoFT",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "优质资源",
+   "summary": "Apple 发布 Flint，一项具身流体智能基准（Benchmarking Embodied Fluid Intelligence），论文见 Hugging Face papers 2612.29393。",
+   "quote": "“Apple presents Flint — Benchmarking Embodied Fluid Intelligence”",
+   "reason": "苹果入局具身智能评测，基准方向值得跟踪。",
+   "url": "https://x.com/_akhaliq/status/2133995797197078987",
+   "author": "_akhaliq",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "硬核工具",
+   "summary": "emollick实测Gemini Helium：把几个月前做的假想Piranesi City Builder视频喂给它，模型一次生成可玩的真实版本，并附在线演示链接。",
+   "quote": "“it one-shotted it into reality”",
+   "reason": "小模型视频转可玩应用的一次成功案例，直观可见能力跃迁。",
+   "url": "https://x.com/emollick/status/2133973655617150994",
+   "author": "emollick",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "深度洞察",
+   "summary": "静息 Token 量高分两种：一种是 Agent 半夜把活干完待签收，另一种是半夜自开会议、早上需花两小时翻日志。",
+   "quote": "“静息 Token 高也分两种。一种是半夜自己把活干完了”",
+   "reason": "用基础代谢类比点出 Agent 消耗与产出需区分看待。",
+   "url": "https://x.com/KakaluoteW45042/status/2133959999483171100",
+   "author": "KakaluoteW45042",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "重大动态",
+   "summary": "美团发布 LongCat-2.6-Flash-Preview，年末 Flash 小模型竞争进一步加剧。",
+   "quote": "“美团刚刚发布 LongCat-2.6-Flash-Preview. 看来年末是Flash模型百团大战了”",
+   "reason": "国产 Flash 模型再添一员，可与 Helium 等同级模型对照。",
+   "url": "https://x.com/karminski3/status/2133956997741752497",
+   "author": "karminski3",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "深度洞察",
+   "summary": "AI 写代码时代更应投入架构设计：好架构容错高、性能好、易维护，AI 优化如藤蔓依附于人搭的架构支架，架构仍需人深度思考。",
+   "quote": "“AI代码优化像是葡萄藤蔓一样依附在你假设的架构支架上”",
+   "reason": "一句话点清人与 AI 在工程中的分工边界。",
+   "url": "https://x.com/otterpal24/status/2133890898635477415",
+   "author": "otterpal24",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "重大动态",
+   "summary": "Muse Video 2 在 Higgsfield 的定价为 720p 每秒 0.04 美元，主打多镜头、平滑转场与生成内剪辑的写实效果。",
+   "quote": "“All for $0.04/sec at 720p”",
+   "reason": "给出可比价的视频生成单价，便于成本测算。",
+   "url": "https://x.com/oggii_0/status/2133876284929478997",
+   "author": "oggii_0",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "优质资源",
+   "summary": "推荐 Shreya 与 Hamel Husain 的《Evals for AI Engineers》，Amazon 约 70 美元，但注册 O'Reilly 10 天免费试用可免费阅读。",
+   "quote": "“Fantastic book and very accessible even for non-technical people”",
+   "reason": "Agent 评估是当前工程短板，这本书对非技术读者也友好且有免费读法。",
+   "url": "https://x.com/elmer_g_santos/status/2133873615921909876",
+   "author": "elmer_g_santos",
+   "images": []
+  },
+  {
+   "stars": 1,
+   "cat": "重大动态",
+   "summary": "Artlist 发布新图像模型 Super Image，内置 Noir、Celluloid、Cinemascope 等风格，选风格加短提示词即可，并可保持同一角色参考。",
+   "quote": "“Artlist just dropped their new image model, Super Image”",
+   "reason": "风格预设加角色一致性降低了出图门槛，值得创作者试。",
+   "url": "https://x.com/egeberkina/status/2133867641223721181",
+   "author": "egeberkina",
+   "images": []
+  }
+ ]
+},{
  "date": "2026-12-18",
  "dateLabel": "2026 年 12 月 18 日",
  "weekday": "星期五",
