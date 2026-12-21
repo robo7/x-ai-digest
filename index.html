@@ -2704,7 +2704,7 @@
  "stats": {
   "processed": 475,
   "selected": 88,
-  "mustRead": 12
+  "mustRead": 13
  },
  "brief": "今天五件事。一是 Anthropic 封锁公开 Claude 的预训练研究，社区以 MITNC-1.0 许可证反弹。二是 Agent 成本账：逆向任务 1.59 亿 Token 九成九是缓存重读。三是安全数据：自动分类器拦 89/100 高危命令，人盯确认只拦 14 条。四是 FlashProve 用零知识证明验证闭源推理。五是 Glimmer 1.5 与 Cascade-3 本地开源再进一步。",
  "choices": [
@@ -3165,7 +3165,7 @@
    "images": []
   },
   {
-   "stars": 2,
+   "stars": 3,
    "cat": "重大动态",
    "summary": "官方宣布扩大 Claude 用于 AI 研究的防护：自下一代 Opus 起封锁 LLM 预训练研究，封锁可见且自动 fallback 到更早的 Claude 模型",
    "quote": "“Starting with our next Opus model, we’ll block research on LLM pretraining.”",
@@ -7590,7 +7590,7 @@
  "stats": {
   "processed": 3277,
   "selected": 612,
-  "mustRead": 70,
+  "mustRead": 71,
   "choices": 35,
   "top": 20,
   "days": 7
@@ -7938,13 +7938,15 @@
 
         const CAT_CLASS = {
           "硬核工具": "cat-tool",
+          "开源项目": "cat-tool",
           "深度洞察": "cat-insight",
           "重大动态": "cat-news",
+          "行业动态": "cat-news",
           "教程": "cat-guide",
+          "教程经验": "cat-guide",
           "数据分析": "cat-data",
           "论文": "cat-paper",
           "优质资源": "cat-res",
-          "开源项目": "cat-tool",
         };
 
         const STAR_LABEL = {
@@ -8548,7 +8550,7 @@
             catCounts.set(it.cat, (catCounts.get(it.cat) || 0) + 1);
           });
 
-          const catOrder = ["硬核工具", "深度洞察", "重大动态", "教程", "数据分析", "论文", "优质资源"];
+          const catOrder = ["重大动态", "行业动态", "硬核工具", "开源项目", "深度洞察", "数据分析", "论文", "教程", "教程经验", "优质资源"];
           const cats = [...catCounts.keys()].sort((a, b) => {
             const ia = catOrder.indexOf(a);
             const ib = catOrder.indexOf(b);
