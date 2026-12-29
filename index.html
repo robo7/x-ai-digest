@@ -952,11 +952,53 @@
       }
       .seg-btn.is-active .cnt { color: var(--accent); }
 
+      .search-group {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex: 1 1 320px;
+        max-width: 470px;
+        min-width: 240px;
+      }
+      .scope-switch {
+        display: inline-flex;
+        align-items: center;
+        background: var(--surface-2);
+        padding: 3px;
+        border-radius: 9px;
+        gap: 2px;
+        flex-shrink: 0;
+      }
+      .scope-btn {
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--ink-2);
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 4px 10px;
+        min-height: 30px;
+        border-radius: 7px;
+        white-space: nowrap;
+      }
+      .scope-btn:hover { color: var(--ink); }
+      .scope-btn.is-active {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      }
+      .scope-btn[data-scope="all"].is-active {
+        background: var(--accent-soft);
+        border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+        color: var(--accent);
+        box-shadow: none;
+      }
+      .filter-dock.is-global {
+        border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+      }
       .search-box {
         position: relative;
-        flex: 1 1 240px;
-        max-width: 340px;
-        min-width: 180px;
+        flex: 1 1 auto;
+        min-width: 140px;
       }
       .search-box .search-ico {
         position: absolute;
@@ -1086,6 +1128,38 @@
         border-left: 3px solid var(--gold-border);
         background: linear-gradient(90deg, var(--gold-soft) 0%, var(--surface) 22%);
       }
+      @keyframes cardFlash {
+        0% { box-shadow: 0 0 0 2px var(--accent), var(--shadow-md); }
+        100% { box-shadow: var(--shadow-sm); }
+      }
+      .item-card.is-flash {
+        border-color: var(--accent);
+        animation: cardFlash 1.6s ease-out;
+      }
+      .date-chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 8px;
+        border-radius: 6px;
+        border: 1px solid var(--line-strong);
+        background: var(--surface-2);
+        color: var(--ink-2);
+        font-size: 12px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .date-chip:hover {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      mark.search-hl {
+        background: color-mix(in srgb, var(--gold-border) 34%, transparent);
+        color: inherit;
+        padding: 0 2px;
+        border-radius: 3px;
+      }
       .item-top {
         display: flex;
         align-items: center;
@@ -1208,6 +1282,33 @@
       .btn-secondary:hover {
         border-color: var(--accent);
         color: var(--accent);
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        background: var(--accent);
+        border: 1px solid var(--accent);
+        color: #ffffff;
+        font-size: 13.5px;
+        font-weight: 600;
+        padding: 9px 18px;
+        min-height: 40px;
+        border-radius: 10px;
+        box-shadow: var(--shadow-sm);
+      }
+      .btn-primary:hover { filter: brightness(1.06); }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .btn-primary { color: #0c1015; }
+      }
+      :root[data-theme="dark"] .btn-primary { color: #0c1015; }
+      .empty-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
       }
 
       /* ---------- Empty State (Rule 5: one sentence + one action) ---------- */
@@ -1420,7 +1521,9 @@
         .stat-pill .num { font-size: 17px; }
         .choice-grid { grid-template-columns: 1fr; }
         .filter-dock { position: static; padding: 10px 12px; box-shadow: var(--shadow-sm); }
-        .search-box { max-width: none; flex: 1 1 100%; }
+        .search-group { max-width: none; flex: 1 1 100%; min-width: 0; }
+        .scope-btn { padding: 4px 8px; font-size: 12px; }
+        .search-box { max-width: none; flex: 1 1 auto; min-width: 0; }
         .seg-group {
           width: 100%;
           overflow-x: auto;
@@ -1584,21 +1687,27 @@
           </h2>
         </div>
 
-        <div class="filter-dock" role="region" aria-label="筛选推文">
+        <div id="filterDock" class="filter-dock" role="region" aria-label="筛选推文">
           <div class="filter-row">
             <div id="starSeg" class="seg-group" role="tablist" aria-label="按推荐星级筛选"></div>
-            <div class="search-box">
-              <svg class="icon search-ico" aria-hidden="true"><use href="#i-search" /></svg>
-              <input
-                id="searchInput"
-                class="search-input"
-                type="text"
-                inputmode="search"
-                aria-label="搜索推文正文、作者或项目"
-                placeholder="搜正文、@作者或项目"
-                autocomplete="off"
-              />
-              <button id="searchClear" class="search-clear" type="button" aria-label="清空搜索">×</button>
+            <div class="search-group">
+              <div id="scopeSwitch" class="scope-switch" role="radiogroup" aria-label="搜索范围">
+                <button type="button" role="radio" aria-checked="true" class="scope-btn is-active" data-scope="issue">本期</button>
+                <button type="button" role="radio" aria-checked="false" class="scope-btn" data-scope="all">全部日期</button>
+              </div>
+              <div class="search-box">
+                <svg class="icon search-ico" aria-hidden="true"><use href="#i-search" /></svg>
+                <input
+                  id="searchInput"
+                  class="search-input"
+                  type="text"
+                  inputmode="search"
+                  aria-label="搜索推文正文、作者或项目"
+                  placeholder="搜本期正文、@作者或项目"
+                  autocomplete="off"
+                />
+                <button id="searchClear" class="search-clear" type="button" aria-label="清空搜索">×</button>
+              </div>
             </div>
           </div>
           <div class="cat-bar">
@@ -1705,16 +1814,110 @@
           1: "★ 可读",
         };
 
+        const GLOBAL_PAGE_SIZE = 50;
+
         const state = {
           view: location.hash === "#weekly" && WEEKLY.length ? "weekly" : "daily",
           weeklyId: WEEKLY.length ? WEEKLY[0].id : null,
           issueDate: DATA.issues[0].date,
+          searchScope: "issue", // "issue" | "all"
           starFilter: "focus", // "focus" (2-3★) | "3" | "2" | "1" | "all"
           prevStarFilter: null,
           catFilter: "all",
           authorFilter: "",
           query: "",
+          renderLimit: GLOBAL_PAGE_SIZE,
         };
+
+        const issueEntriesCache = new Map();
+        let allEntriesCache = null;
+
+        function buildIssueEntries(issue) {
+          if (issueEntriesCache.has(issue.date)) return issueEntriesCache.get(issue.date);
+          const choiceByUrl = new Map();
+          (issue.choices || []).forEach((c) => {
+            if (c.url) choiceByUrl.set(c.url, c);
+          });
+          const entries = (issue.items || []).map((item, idx) => {
+            const choice = choiceByUrl.get(item.url);
+            const choiceText = choice ? `${choice.title || ""} ${choice.body || ""}` : "";
+            const hay = `${item.summary || ""} ${item.quote || ""} ${item.reason || ""} ${item.cat || ""} @${item.author || ""} ${item.author || ""} ${issue.date} ${choiceText}`.toLowerCase();
+            return {
+              item,
+              issueDate: issue.date,
+              issueWeekday: issue.weekday || "",
+              isPicked: Boolean(choice),
+              idx,
+              _hay: hay,
+            };
+          });
+          issueEntriesCache.set(issue.date, entries);
+          return entries;
+        }
+
+        function getAllEntries() {
+          if (allEntriesCache) return allEntriesCache;
+          const list = [];
+          DATA.issues.forEach((iss) => {
+            if (Array.isArray(iss.items)) {
+              list.push(...buildIssueEntries(iss));
+            }
+          });
+          allEntriesCache = list;
+          return list;
+        }
+
+        function parseQueryTokens(raw) {
+          return raw
+            .trim()
+            .toLowerCase()
+            .split(/\s+/)
+            .filter(Boolean);
+        }
+
+        function matchesTokens(hay, tokens) {
+          for (let i = 0; i < tokens.length; i++) {
+            if (!hay.includes(tokens[i])) return false;
+          }
+          return true;
+        }
+
+        function escapeRegExp(str) {
+          return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        }
+
+        function highlightEscapedText(escapedText, tokens) {
+          if (!tokens || !tokens.length || !escapedText) return escapedText;
+          const sorted = [...new Set(tokens)].sort((a, b) => b.length - a.length);
+          const re = new RegExp(`(${sorted.map((t) => escapeRegExp(escHtml(t))).join("|")})`, "gi");
+          return escapedText.replace(re, '<mark class="search-hl">$1</mark>');
+        }
+
+        function highlightPlain(text, tokens) {
+          return highlightEscapedText(escHtml(text), tokens);
+        }
+
+        function linkifyAndHighlight(text, tokens) {
+          if (!tokens || !tokens.length) return linkifySummary(text);
+          const resRe = /(github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+|huggingface\.co\/papers\/\d+\.\d+|arXiv[:\s]+\d+\.\d+)/gi;
+          let out = "";
+          let lastIdx = 0;
+          let m;
+          while ((m = resRe.exec(text)) !== null) {
+            if (m.index > lastIdx) {
+              out += highlightPlain(text.slice(lastIdx, m.index), tokens);
+            }
+            const raw = m[0];
+            const arx = raw.match(/^arXiv[:\s]+(\d+\.\d+)$/i);
+            const href = arx ? "https://arxiv.org/abs/" + arx[1] : "https://" + raw;
+            out += `<a class="inline-res" href="${escHtml(href)}" target="_blank" rel="noopener">${highlightPlain(raw, tokens)}</a>`;
+            lastIdx = m.index + raw.length;
+          }
+          if (lastIdx < text.length) {
+            out += highlightPlain(text.slice(lastIdx), tokens);
+          }
+          return out;
+        }
 
         // ---------- Lightbox ----------
         const lbEl = document.getElementById("lightbox");
@@ -1995,6 +2198,53 @@
           return issueCache.get(state.issueDate) || DATA.issues[0];
         }
 
+        function updateScopeUi() {
+          const isGlobal = state.searchScope === "all";
+          const dock = document.getElementById("filterDock");
+          if (dock) dock.classList.toggle("is-global", isGlobal);
+          document.querySelectorAll("#scopeSwitch .scope-btn").forEach((btn) => {
+            const on = btn.dataset.scope === state.searchScope;
+            btn.classList.toggle("is-active", on);
+            btn.setAttribute("aria-checked", String(on));
+          });
+          const input = document.getElementById("searchInput");
+          if (input) {
+            input.placeholder = isGlobal
+              ? `搜全部 ${DATA.issues.length} 期正文、@作者或项目`
+              : "搜本期正文、@作者或项目";
+          }
+        }
+
+        function setSearchScope(scope, { keepStar = false, focusInput = false } = {}) {
+          const next = scope === "all" ? "all" : "issue";
+          if (state.searchScope === next) {
+            if (focusInput) document.getElementById("searchInput").focus();
+            return;
+          }
+          const issue = getCurrentIssue();
+          state.searchScope = next;
+          state.renderLimit = GLOBAL_PAGE_SIZE;
+          if (!keepStar) {
+            if (next === "all") {
+              if (state.prevStarFilter === null) state.prevStarFilter = state.starFilter;
+              state.starFilter = "all";
+            } else {
+              if (!state.query.trim() && !state.authorFilter) {
+                state.starFilter = state.prevStarFilter || getDefaultStarFilter(issue);
+              }
+              state.prevStarFilter = null;
+            }
+          }
+          if (next === "issue" && state.catFilter !== "all") {
+            const hasCat = issue.items.some((it) => it.cat === state.catFilter);
+            if (!hasCat) state.catFilter = "all";
+          }
+          updateScopeUi();
+          renderFeedAndControls(issue);
+          renderMasthead(issue);
+          if (focusInput) document.getElementById("searchInput").focus();
+        }
+
         async function switchIssue(date, scrollTop = false) {
           let issue = issueCache.get(date);
           if (!issue) return;
@@ -2003,19 +2253,61 @@
             const res = await fetch(issue.archiveUrl);
             issue = await res.json();
             issueCache.set(date, issue);
+            issueEntriesCache.delete(date);
+            allEntriesCache = null;
           }
           state.issueDate = date;
+          state.searchScope = "issue";
           state.starFilter = getDefaultStarFilter(issue);
           state.prevStarFilter = null;
           state.catFilter = "all";
           state.authorFilter = "";
           state.query = "";
+          state.renderLimit = GLOBAL_PAGE_SIZE;
           document.getElementById("searchInput").value = "";
           document.getElementById("searchClear").classList.remove("visible");
+          updateScopeUi();
           renderAll();
           if (scrollTop) {
             window.scrollTo({ top: 0, behavior: "smooth" });
           }
+        }
+
+        async function jumpToIssueItem(date, itemUrl) {
+          let issue = issueCache.get(date);
+          if (!issue) return;
+          if (!issue.items && issue.archiveUrl) {
+            const res = await fetch(issue.archiveUrl);
+            issue = await res.json();
+            issueCache.set(date, issue);
+            issueEntriesCache.delete(date);
+            allEntriesCache = null;
+          }
+          const targetItem = (issue.items || []).find((it) => it.url === itemUrl);
+          state.issueDate = date;
+          state.searchScope = "issue";
+          state.starFilter = targetItem && targetItem.stars === 1 ? "all" : getDefaultStarFilter(issue);
+          state.prevStarFilter = null;
+          state.catFilter = "all";
+          state.authorFilter = "";
+          state.query = "";
+          state.renderLimit = GLOBAL_PAGE_SIZE;
+          document.getElementById("searchInput").value = "";
+          document.getElementById("searchClear").classList.remove("visible");
+          updateScopeUi();
+          renderAll();
+          requestAnimationFrame(() => {
+            const cards = document.querySelectorAll("#feedList .item-card");
+            for (const card of cards) {
+              if (card.dataset.itemUrl === itemUrl) {
+                card.scrollIntoView({ behavior: "smooth", block: "center" });
+                card.classList.add("is-flash");
+                setTimeout(() => card.classList.remove("is-flash"), 1700);
+                return;
+              }
+            }
+            document.getElementById("sec-list").scrollIntoView({ behavior: "smooth", block: "start" });
+          });
         }
 
         // ---------- Renderers ----------
@@ -2077,19 +2369,19 @@
               <span class="num">${issue.stats.processed}</span>
               <span class="lbl">处理推文</span>
             </div>
-            <button type="button" class="stat-pill ${state.starFilter === "all" ? "is-active" : ""}" data-quick-star="all">
+            <button type="button" class="stat-pill ${state.searchScope === "issue" && state.starFilter === "all" ? "is-active" : ""}" data-quick-star="all">
               <span class="num">${issue.items.length}</span>
               <span class="lbl">入选清单</span>
             </button>
-            <button type="button" class="stat-pill gold ${state.starFilter === "3" ? "is-active" : ""}" data-quick-star="3">
+            <button type="button" class="stat-pill gold ${state.searchScope === "issue" && state.starFilter === "3" ? "is-active" : ""}" data-quick-star="3">
               <span class="num">${c3}</span>
               <span class="lbl">必读</span>
             </button>
-            <button type="button" class="stat-pill ${state.starFilter === "2" ? "is-active" : ""}" data-quick-star="2">
+            <button type="button" class="stat-pill ${state.searchScope === "issue" && state.starFilter === "2" ? "is-active" : ""}" data-quick-star="2">
               <span class="num">${c2}</span>
               <span class="lbl">推荐</span>
             </button>
-            <button type="button" class="stat-pill ${state.starFilter === "1" ? "is-active" : ""}" data-quick-star="1">
+            <button type="button" class="stat-pill ${state.searchScope === "issue" && state.starFilter === "1" ? "is-active" : ""}" data-quick-star="1">
               <span class="num">${c1}</span>
               <span class="lbl">可读</span>
             </button>
@@ -2097,7 +2389,10 @@
 
           strip.querySelectorAll("button[data-quick-star]").forEach((btn) => {
             btn.addEventListener("click", () => {
+              state.searchScope = "issue";
               state.starFilter = btn.dataset.quickStar;
+              state.renderLimit = GLOBAL_PAGE_SIZE;
+              updateScopeUi();
               renderFeedAndControls(getCurrentIssue());
               renderMasthead(getCurrentIssue());
               document.getElementById("sec-list").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2191,31 +2486,17 @@
           });
         }
 
-        function filterItems(issue) {
-          const q = state.query.trim().toLowerCase();
-          return issue.items.filter((item) => {
-            if (state.starFilter === "focus" && item.stars < 2) return false;
-            if (state.starFilter === "3" && item.stars !== 3) return false;
-            if (state.starFilter === "2" && item.stars !== 2) return false;
-            if (state.starFilter === "1" && item.stars !== 1) return false;
-            if (state.catFilter !== "all" && item.cat !== state.catFilter) return false;
-            if (state.authorFilter && item.author.toLowerCase() !== state.authorFilter.toLowerCase()) return false;
-            if (q) {
-              const hay = `${item.summary} ${item.quote} ${item.reason} ${item.cat} @${item.author}`.toLowerCase();
-              if (!hay.includes(q)) return false;
-            }
-            return true;
-          });
-        }
-
         function filterByAuthor(author) {
           const issue = getCurrentIssue();
+          state.renderLimit = GLOBAL_PAGE_SIZE;
           if (state.authorFilter === author) {
             state.authorFilter = "";
-            state.starFilter = state.prevStarFilter || getDefaultStarFilter(issue);
-            state.prevStarFilter = null;
+            if (state.searchScope === "issue") {
+              state.starFilter = state.prevStarFilter || getDefaultStarFilter(issue);
+              state.prevStarFilter = null;
+            }
           } else {
-            if (!state.authorFilter) {
+            if (!state.authorFilter && state.searchScope === "issue") {
               state.prevStarFilter = state.starFilter;
             }
             state.authorFilter = author;
@@ -2228,22 +2509,161 @@
 
         function resetFilters() {
           const issue = getCurrentIssue();
+          state.searchScope = "issue";
           state.starFilter = getDefaultStarFilter(issue);
           state.prevStarFilter = null;
           state.catFilter = "all";
           state.authorFilter = "";
           state.query = "";
+          state.renderLimit = GLOBAL_PAGE_SIZE;
           const input = document.getElementById("searchInput");
           input.value = "";
           document.getElementById("searchClear").classList.remove("visible");
+          updateScopeUi();
           renderFeedAndControls(issue);
           renderMasthead(issue);
         }
 
+        function createItemCard(entry, renderIdx, tokens, mediaRegistry, isGlobal) {
+          const item = entry.item;
+          const card = document.createElement("article");
+          card.className = `item-card${item.stars === 3 ? " is-must" : ""}`;
+          card.dataset.itemUrl = item.url || "";
+
+          const catCls = CAT_CLASS[item.cat] || "cat-res";
+          const starCls = `star-${item.stars}`;
+          const resources = extractResources(item.summary);
+          const dupQuote = isDuplicateChineseQuote(item.summary, item.quote);
+          const quoteHitsOnly =
+            dupQuote &&
+            tokens.length > 0 &&
+            matchesTokens((item.quote || "").toLowerCase(), tokens) &&
+            !matchesTokens(`${item.summary || ""} ${item.reason || ""}`.toLowerCase(), tokens);
+
+          const quoteId = `q-${entry.issueDate}-${entry.idx}-${renderIdx}`;
+          const mediaKey = `m-${entry.issueDate}-${entry.idx}-${renderIdx}`;
+          if (item.images && item.images.length) {
+            mediaRegistry.set(mediaKey, item.images);
+          }
+          const mediaHtml = renderItemMediaHtml(item, mediaKey);
+
+          const resButtons = resources
+            .map(
+              (r) =>
+                `<a class="action-link resource" href="${escHtml(r.href)}" target="_blank" rel="noopener">${escHtml(r.label)} <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>`
+            )
+            .join("");
+
+          let quoteBlock = "";
+          if (item.quote) {
+            const quoteHtml = highlightPlain(item.quote, tokens);
+            if (dupQuote && !quoteHitsOnly) {
+              quoteBlock = `
+                <button type="button" class="quote-toggle" data-target="${quoteId}" aria-expanded="false">查看原句摘录</button>
+                <blockquote id="${quoteId}" class="item-quote quote-hidden">${quoteHtml}</blockquote>
+              `;
+            } else {
+              quoteBlock = `<blockquote class="item-quote">${quoteHtml}</blockquote>`;
+            }
+          }
+
+          const dateChipHtml = isGlobal
+            ? `<button type="button" class="date-chip" data-jump-date="${escHtml(entry.issueDate)}" data-jump-url="${escHtml(item.url)}" title="跳转到 ${escHtml(entry.issueDate)} 当期日报">${escHtml(entry.issueDate)}</button>`
+            : "";
+
+          const authorTitle = isGlobal
+            ? `只看 @${escHtml(item.author)} 全部日期推文`
+            : `只看 @${escHtml(item.author)} 本期推文`;
+
+          card.innerHTML = `
+            <div class="item-top">
+              <div class="item-meta-left">
+                ${dateChipHtml}
+                <span class="star-badge ${starCls}">${STAR_LABEL[item.stars] || "★"}</span>
+                <button type="button" class="cat-chip ${catCls}" data-pick-cat="${escHtml(item.cat)}">${escHtml(item.cat)}</button>
+                ${
+                  item.author
+                    ? `<button type="button" class="author-btn ${state.authorFilter.toLowerCase() === item.author.toLowerCase() ? "is-active" : ""}" data-pick-author="${escHtml(item.author)}" title="${authorTitle}">@${highlightPlain(item.author, tokens)}</button>`
+                    : ""
+                }
+                ${entry.isPicked ? '<span class="pick-flag">编辑精选</span>' : ""}
+              </div>
+              <div class="item-actions">
+                ${resButtons}
+                <a class="action-link primary" href="${escHtml(item.url)}" target="_blank" rel="noopener">
+                  打开原文 <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>
+                </a>
+              </div>
+            </div>
+            <p class="item-summary">${linkifyAndHighlight(item.summary, tokens)}</p>
+            ${mediaHtml}
+            <div class="item-sub">
+              ${item.reason ? `<p class="item-reason">${highlightPlain(item.reason, tokens)}</p>` : ""}
+              ${quoteBlock}
+            </div>
+          `;
+          return card;
+        }
+
+        function bindCardListeners(scopeEl, issue, mediaRegistry) {
+          bindMediaBrokenHandlers(scopeEl);
+          scopeEl.querySelectorAll("[data-lb-key]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const imgs = mediaRegistry.get(btn.dataset.lbKey);
+              if (imgs) openLightbox(imgs, Number(btn.dataset.lbIdx) || 0);
+            });
+          });
+
+          scopeEl.querySelectorAll("button[data-jump-date]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              jumpToIssueItem(btn.dataset.jumpDate, btn.dataset.jumpUrl);
+            });
+          });
+
+          scopeEl.querySelectorAll("button[data-pick-cat]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              state.catFilter = state.catFilter === btn.dataset.pickCat ? "all" : btn.dataset.pickCat;
+              state.renderLimit = GLOBAL_PAGE_SIZE;
+              renderFeedAndControls(issue);
+            });
+          });
+
+          scopeEl.querySelectorAll("button[data-pick-author]").forEach((btn) => {
+            btn.addEventListener("click", () => filterByAuthor(btn.dataset.pickAuthor));
+          });
+
+          scopeEl.querySelectorAll(".quote-toggle").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const el = document.getElementById(btn.dataset.target);
+              if (!el) return;
+              const open = el.classList.toggle("quote-hidden") === false;
+              btn.setAttribute("aria-expanded", String(open));
+              btn.textContent = open ? "收起原句摘录" : "查看原句摘录";
+            });
+          });
+        }
+
         function renderFeedAndControls(issue) {
-          const c3 = issue.items.filter((i) => i.stars === 3).length;
-          const c2 = issue.items.filter((i) => i.stars === 2).length;
-          const c1 = issue.items.filter((i) => i.stars === 1).length;
+          const isGlobal = state.searchScope === "all";
+          const baseEntries = isGlobal ? getAllEntries() : buildIssueEntries(issue);
+          const tokens = parseQueryTokens(state.query);
+          const authorLower = state.authorFilter.toLowerCase();
+
+          // Stage 1: query + author filter (drives star segment counts)
+          const searchScoped = baseEntries.filter((entry) => {
+            if (authorLower && (entry.item.author || "").toLowerCase() !== authorLower) return false;
+            if (tokens.length && !matchesTokens(entry._hay, tokens)) return false;
+            return true;
+          });
+
+          let c3 = 0;
+          let c2 = 0;
+          let c1 = 0;
+          searchScoped.forEach((e) => {
+            if (e.item.stars === 3) c3++;
+            else if (e.item.stars === 2) c2++;
+            else if (e.item.stars === 1) c1++;
+          });
           const cFocus = c3 + c2;
 
           // Star segments
@@ -2253,7 +2673,7 @@
             { id: "3", label: "必读", count: c3 },
             { id: "2", label: "推荐", count: c2 },
             { id: "1", label: "可读", count: c1 },
-            { id: "all", label: "全部", count: issue.items.length },
+            { id: "all", label: "全部", count: searchScoped.length },
           ];
           starSeg.innerHTML = segDefs
             .map(
@@ -2272,33 +2692,34 @@
           starSeg.querySelectorAll(".seg-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
               state.starFilter = btn.dataset.star;
+              state.renderLimit = GLOBAL_PAGE_SIZE;
               renderFeedAndControls(issue);
               renderMasthead(issue);
             });
           });
 
-          // Category counts under current star+query+author scope
-          const q = state.query.trim().toLowerCase();
-          const scopedForCat = issue.items.filter((item) => {
-            if (state.starFilter === "focus" && item.stars < 2) return false;
-            if (state.starFilter === "3" && item.stars !== 3) return false;
-            if (state.starFilter === "2" && item.stars !== 2) return false;
-            if (state.starFilter === "1" && item.stars !== 1) return false;
-            if (state.authorFilter && item.author.toLowerCase() !== state.authorFilter.toLowerCase()) return false;
-            if (q) {
-              const hay = `${item.summary} ${item.quote} ${item.reason} ${item.cat} @${item.author}`.toLowerCase();
-              if (!hay.includes(q)) return false;
-            }
+          // Stage 2: star filter (drives category counts)
+          const scopedForCat = searchScoped.filter((entry) => {
+            const s = entry.item.stars;
+            if (state.starFilter === "focus" && s < 2) return false;
+            if (state.starFilter === "3" && s !== 3) return false;
+            if (state.starFilter === "2" && s !== 2) return false;
+            if (state.starFilter === "1" && s !== 1) return false;
             return true;
           });
 
           const catCounts = new Map();
-          issue.items.forEach((it) => {
-            if (!catCounts.has(it.cat)) catCounts.set(it.cat, 0);
+          if (!isGlobal && !tokens.length && !authorLower) {
+            baseEntries.forEach((e) => {
+              if (!catCounts.has(e.item.cat)) catCounts.set(e.item.cat, 0);
+            });
+          }
+          scopedForCat.forEach((e) => {
+            catCounts.set(e.item.cat, (catCounts.get(e.item.cat) || 0) + 1);
           });
-          scopedForCat.forEach((it) => {
-            catCounts.set(it.cat, (catCounts.get(it.cat) || 0) + 1);
-          });
+          if (state.catFilter !== "all" && !catCounts.has(state.catFilter)) {
+            catCounts.set(state.catFilter, 0);
+          }
 
           const catOrder = ["重大动态", "行业动态", "硬核工具", "开源项目", "深度洞察", "数据分析", "论文", "教程", "教程经验", "优质资源"];
           const cats = [...catCounts.keys()].sort((a, b) => {
@@ -2320,6 +2741,7 @@
           catRow.querySelectorAll(".cat-filter").forEach((btn) => {
             btn.addEventListener("click", () => {
               state.catFilter = btn.dataset.cat;
+              state.renderLimit = GLOBAL_PAGE_SIZE;
               renderFeedAndControls(issue);
             });
           });
@@ -2335,8 +2757,11 @@
             `;
             document.getElementById("clearAuthorBtn").addEventListener("click", () => {
               state.authorFilter = "";
-              state.starFilter = state.prevStarFilter || getDefaultStarFilter(issue);
-              state.prevStarFilter = null;
+              state.renderLimit = GLOBAL_PAGE_SIZE;
+              if (state.searchScope === "issue") {
+                state.starFilter = state.prevStarFilter || getDefaultStarFilter(issue);
+                state.prevStarFilter = null;
+              }
               renderFeedAndControls(issue);
               renderMasthead(issue);
             });
@@ -2344,140 +2769,128 @@
             authorSlot.innerHTML = "";
           }
 
-          // Filtered list
-          const filtered = filterItems(issue);
+          // Stage 3: category filter
+          const filtered =
+            state.catFilter === "all"
+              ? scopedForCat
+              : scopedForCat.filter((e) => e.item.cat === state.catFilter);
+
           const listCount = document.getElementById("listCount");
-          listCount.textContent =
-            filtered.length === issue.items.length
-              ? `${issue.items.length} 条`
-              : `${filtered.length} / ${issue.items.length} 条`;
+          if (isGlobal) {
+            const hitDays = new Set(filtered.map((e) => e.issueDate)).size;
+            listCount.textContent =
+              filtered.length === baseEntries.length
+                ? `全部 ${DATA.issues.length} 期 · ${baseEntries.length} 条`
+                : `全部 ${DATA.issues.length} 期 · ${filtered.length} 条（${hitDays} 天）`;
+          } else {
+            listCount.textContent =
+              filtered.length === baseEntries.length
+                ? `${baseEntries.length} 条`
+                : `${filtered.length} / ${baseEntries.length} 条`;
+          }
 
           const feedList = document.getElementById("feedList");
           const expandBanner = document.getElementById("expandBanner");
 
           if (filtered.length === 0) {
-            feedList.innerHTML = `
-              <div class="empty-state">
-                <p>当前筛选条件下没有匹配推文。</p>
-                <button type="button" class="btn-secondary" id="emptyResetBtn">重置筛选</button>
-              </div>
-            `;
+            if (!isGlobal && (tokens.length || authorLower || state.catFilter !== "all")) {
+              const globalHits = getAllEntries().filter((e) => {
+                if (state.catFilter !== "all" && e.item.cat !== state.catFilter) return false;
+                if (authorLower && (e.item.author || "").toLowerCase() !== authorLower) return false;
+                if (tokens.length && !matchesTokens(e._hay, tokens)) return false;
+                return true;
+              }).length;
+
+              if (globalHits > 0) {
+                feedList.innerHTML = `
+                  <div class="empty-state">
+                    <p>本期没有匹配推文，全部 ${DATA.issues.length} 期中找到 ${globalHits} 条。</p>
+                    <div class="empty-actions">
+                      <button type="button" class="btn-primary" id="emptyGlobalBtn">搜全部日期（${globalHits} 条）</button>
+                      <button type="button" class="btn-secondary" id="emptyResetBtn">重置筛选</button>
+                    </div>
+                  </div>
+                `;
+                document.getElementById("emptyGlobalBtn").addEventListener("click", () => {
+                  setSearchScope("all");
+                });
+              } else {
+                feedList.innerHTML = `
+                  <div class="empty-state">
+                    <p>全部 ${DATA.issues.length} 期中都没有匹配推文。</p>
+                    <div class="empty-actions">
+                      <button type="button" class="btn-secondary" id="emptyResetBtn">重置筛选</button>
+                    </div>
+                  </div>
+                `;
+              }
+            } else {
+              feedList.innerHTML = `
+                <div class="empty-state">
+                  <p>${isGlobal ? `全部 ${DATA.issues.length} 期中没有符合当前筛选条件的推文。` : "当前筛选条件下没有匹配推文。"}</p>
+                  <div class="empty-actions">
+                    <button type="button" class="btn-secondary" id="emptyResetBtn">重置筛选</button>
+                  </div>
+                </div>
+              `;
+            }
             document.getElementById("emptyResetBtn").addEventListener("click", resetFilters);
             expandBanner.innerHTML = "";
             return;
           }
 
-          const choiceUrlSet = new Set(issue.choices.map((c) => c.url));
           const mediaRegistry = new Map();
-          const frag = document.createDocumentFragment();
+          const initialCount = isGlobal ? Math.min(filtered.length, state.renderLimit) : filtered.length;
+          let renderedCount = 0;
 
-          filtered.forEach((item, idx) => {
-            const card = document.createElement("article");
-            card.className = `item-card${item.stars === 3 ? " is-must" : ""}`;
-
-            const catCls = CAT_CLASS[item.cat] || "cat-res";
-            const starCls = `star-${item.stars}`;
-            const isPicked = choiceUrlSet.has(item.url);
-            const resources = extractResources(item.summary);
-            const dupQuote = isDuplicateChineseQuote(item.summary, item.quote);
-            const quoteId = `q-${issue.date}-${idx}`;
-            const mediaKey = `m-${issue.date}-${idx}`;
-            if (item.images && item.images.length) {
-              mediaRegistry.set(mediaKey, item.images);
+          function appendBatch(targetCount) {
+            const frag = document.createDocumentFragment();
+            const batchWrap = document.createElement("div");
+            for (let i = renderedCount; i < targetCount; i++) {
+              const card = createItemCard(filtered[i], i, tokens, mediaRegistry, isGlobal);
+              batchWrap.appendChild(card);
             }
-            const mediaHtml = renderItemMediaHtml(item, mediaKey);
-
-            const resButtons = resources
-              .map(
-                (r) =>
-                  `<a class="action-link resource" href="${escHtml(r.href)}" target="_blank" rel="noopener">${escHtml(r.label)} <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>`
-              )
-              .join("");
-
-            let quoteBlock = "";
-            if (item.quote) {
-              if (dupQuote) {
-                quoteBlock = `
-                  <button type="button" class="quote-toggle" data-target="${quoteId}" aria-expanded="false">查看原句摘录</button>
-                  <blockquote id="${quoteId}" class="item-quote quote-hidden">${escHtml(item.quote)}</blockquote>
-                `;
-              } else {
-                quoteBlock = `<blockquote class="item-quote">${escHtml(item.quote)}</blockquote>`;
-              }
+            bindCardListeners(batchWrap, issue, mediaRegistry);
+            while (batchWrap.firstChild) {
+              frag.appendChild(batchWrap.firstChild);
             }
-
-            card.innerHTML = `
-              <div class="item-top">
-                <div class="item-meta-left">
-                  <span class="star-badge ${starCls}">${STAR_LABEL[item.stars] || "★"}</span>
-                  <button type="button" class="cat-chip ${catCls}" data-pick-cat="${escHtml(item.cat)}">${escHtml(item.cat)}</button>
-                  ${
-                    item.author
-                      ? `<button type="button" class="author-btn ${state.authorFilter === item.author ? "is-active" : ""}" data-pick-author="${escHtml(item.author)}" title="只看 @${escHtml(item.author)} 本期推文">@${escHtml(item.author)}</button>`
-                      : ""
-                  }
-                  ${isPicked ? '<span class="pick-flag">编辑精选</span>' : ""}
-                </div>
-                <div class="item-actions">
-                  ${resButtons}
-                  <a class="action-link primary" href="${escHtml(item.url)}" target="_blank" rel="noopener">
-                    打开原文 <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>
-                  </a>
-                </div>
-              </div>
-              <p class="item-summary">${linkifySummary(item.summary)}</p>
-              ${mediaHtml}
-              <div class="item-sub">
-                ${item.reason ? `<p class="item-reason">${escHtml(item.reason)}</p>` : ""}
-                ${quoteBlock}
-              </div>
-            `;
-            frag.appendChild(card);
-          });
+            feedList.appendChild(frag);
+            renderedCount = targetCount;
+          }
 
           feedList.innerHTML = "";
-          feedList.appendChild(frag);
+          appendBatch(initialCount);
 
-          bindMediaBrokenHandlers(feedList);
-          feedList.querySelectorAll("[data-lb-key]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const imgs = mediaRegistry.get(btn.dataset.lbKey);
-              if (imgs) openLightbox(imgs, Number(btn.dataset.lbIdx) || 0);
-            });
-          });
-
-          feedList.querySelectorAll("button[data-pick-cat]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              state.catFilter = state.catFilter === btn.dataset.pickCat ? "all" : btn.dataset.pickCat;
-              renderFeedAndControls(issue);
-            });
-          });
-
-          feedList.querySelectorAll("button[data-pick-author]").forEach((btn) => {
-            btn.addEventListener("click", () => filterByAuthor(btn.dataset.pickAuthor));
-          });
-
-          feedList.querySelectorAll(".quote-toggle").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const el = document.getElementById(btn.dataset.target);
-              if (!el) return;
-              const open = el.classList.toggle("quote-hidden") === false;
-              btn.setAttribute("aria-expanded", String(open));
-              btn.textContent = open ? "收起原句摘录" : "查看原句摘录";
-            });
-          });
-
-          // Show expand remaining 1-star button when in focus mode
-          if (state.starFilter === "focus" && c1 > 0 && state.catFilter === "all" && !state.query && !state.authorFilter) {
-            expandBanner.innerHTML = `<button type="button" class="btn-secondary" id="expandOneStarBtn">展开其余 ${c1} 条可读推文</button>`;
-            document.getElementById("expandOneStarBtn").addEventListener("click", () => {
-              state.starFilter = "all";
-              renderFeedAndControls(issue);
-              renderMasthead(issue);
-            });
-          } else {
-            expandBanner.innerHTML = "";
+          function renderBottomAction() {
+            if (isGlobal && renderedCount < filtered.length) {
+              const remaining = filtered.length - renderedCount;
+              const nextStep = Math.min(remaining, GLOBAL_PAGE_SIZE);
+              expandBanner.innerHTML = `<button type="button" class="btn-secondary" id="loadMoreBtn">加载更多 ${nextStep} 条（剩余 ${remaining} 条）</button>`;
+              document.getElementById("loadMoreBtn").addEventListener("click", () => {
+                state.renderLimit += GLOBAL_PAGE_SIZE;
+                appendBatch(Math.min(filtered.length, renderedCount + GLOBAL_PAGE_SIZE));
+                renderBottomAction();
+              });
+            } else if (
+              !isGlobal &&
+              state.starFilter === "focus" &&
+              c1 > 0 &&
+              state.catFilter === "all" &&
+              !state.query &&
+              !state.authorFilter
+            ) {
+              expandBanner.innerHTML = `<button type="button" class="btn-secondary" id="expandOneStarBtn">展开其余 ${c1} 条可读推文</button>`;
+              document.getElementById("expandOneStarBtn").addEventListener("click", () => {
+                state.starFilter = "all";
+                renderFeedAndControls(issue);
+                renderMasthead(issue);
+              });
+            } else {
+              expandBanner.innerHTML = "";
+            }
           }
+
+          renderBottomAction();
         }
 
         function renderArchive() {
@@ -2774,6 +3187,7 @@
 
         function renderAll() {
           const issue = getCurrentIssue();
+          updateScopeUi();
           renderIssueSelect();
           renderMasthead(issue);
           renderBrief(issue);
@@ -2801,6 +3215,7 @@
           clearTimeout(searchTimer);
           searchTimer = setTimeout(() => {
             state.query = val;
+            state.renderLimit = GLOBAL_PAGE_SIZE;
             renderFeedAndControls(getCurrentIssue());
           }, 120);
         });
@@ -2808,8 +3223,15 @@
           searchInput.value = "";
           searchClear.classList.remove("visible");
           state.query = "";
+          state.renderLimit = GLOBAL_PAGE_SIZE;
           renderFeedAndControls(getCurrentIssue());
           searchInput.focus();
+        });
+
+        document.querySelectorAll("#scopeSwitch .scope-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            setSearchScope(btn.dataset.scope, { focusInput: true });
+          });
         });
 
         // Info popover (Rule 6)
@@ -2837,7 +3259,32 @@
             if (e.key === "ArrowRight") stepLightbox(1);
             return;
           }
+          if (
+            e.key === "/" &&
+            !e.metaKey &&
+            !e.ctrlKey &&
+            !e.altKey &&
+            state.view === "daily" &&
+            !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement && document.activeElement.tagName) || "")
+          ) {
+            e.preventDefault();
+            document.getElementById("sec-list").scrollIntoView({ behavior: "smooth", block: "start" });
+            searchInput.focus();
+            return;
+          }
           if (e.key === "Escape") {
+            if (document.activeElement === searchInput) {
+              if (searchInput.value) {
+                searchInput.value = "";
+                searchClear.classList.remove("visible");
+                state.query = "";
+                state.renderLimit = GLOBAL_PAGE_SIZE;
+                renderFeedAndControls(getCurrentIssue());
+              } else {
+                searchInput.blur();
+              }
+              return;
+            }
             infoWrap.classList.remove("open");
             infoBtn.setAttribute("aria-expanded", "false");
             issuePicker.classList.remove("open");
